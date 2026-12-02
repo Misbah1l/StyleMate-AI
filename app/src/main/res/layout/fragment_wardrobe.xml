@@ -14,6 +14,8 @@
         android:orientation="vertical"
         android:padding="22dp">
 
+        <!-- Header -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -40,6 +42,8 @@
             android:textColor="@color/dark_brown"
             android:textSize="15sp"
             android:layout_marginTop="8dp"/>
+
+        <!-- Wardrobe Statistics Card -->
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -102,7 +106,10 @@
                     android:textColor="@color/white"
                     android:textSize="14sp"/>
             </LinearLayout>
+
         </LinearLayout>
+
+        <!-- Add Clothing Button -->
 
         <Button
             android:id="@+id/btn_add_clothing"
@@ -116,6 +123,8 @@
             android:backgroundTint="@color/dark_brown"
             android:layout_marginTop="28dp"/>
 
+        <!-- Categories Heading -->
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -125,6 +134,8 @@
             android:textStyle="bold"
             android:fontFamily="serif"
             android:layout_marginTop="35dp"/>
+
+        <!-- Category Filters -->
 
         <HorizontalScrollView
             android:layout_width="match_parent"
@@ -196,8 +207,11 @@
                     android:textAllCaps="false"
                     android:textColor="@color/dark_brown"
                     android:backgroundTint="@color/beige"/>
+
             </LinearLayout>
         </HorizontalScrollView>
+
+        <!-- Collection Heading -->
 
         <TextView
             android:layout_width="wrap_content"
@@ -209,23 +223,30 @@
             android:fontFamily="serif"
             android:layout_marginTop="30dp"/>
 
+        <!-- Premium Search Bar -->
+
         <EditText
             android:id="@+id/et_search_wardrobe"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
+            android:layout_height="58dp"
             android:layout_marginTop="16dp"
-            android:backgroundTint="@color/soft_brown"
-            android:background="@drawable/logo_background"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
-            android:hint="Search clothing or category..."
+            android:background="@drawable/wardrobe_search_background"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp"
+            android:hint="Search your collection..."
             android:textColor="@color/text_black"
-            android:textColorHint="@color/soft_brown"
+            android:textColorHint="#A58B78"
             android:textSize="14sp"
+            android:fontFamily="sans"
             android:singleLine="true"
             android:inputType="text"
-            android:drawableStart="@android:drawable/ic_menu_search"
-            android:drawablePadding="10dp"/>
+            android:imeOptions="actionSearch"
+            android:drawableStart="@drawable/ic_search_wardrobe"
+            android:drawablePadding="13dp"
+            android:gravity="center_vertical"
+            android:elevation="1dp"/>
+
+        <!-- Empty Wardrobe Message -->
 
         <TextView
             android:id="@+id/tv_empty_wardrobe"
@@ -238,6 +259,8 @@
             android:padding="25dp"
             android:visibility="visible"/>
 
+        <!-- Clothing Collection -->
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rv_wardrobe"
             android:layout_width="match_parent"
@@ -246,4 +269,5 @@
             android:visibility="gone"/>
 
     </LinearLayout>
+
 </ScrollView>

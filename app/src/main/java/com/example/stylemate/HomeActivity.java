@@ -7,7 +7,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -21,7 +20,6 @@ public class HomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main_content);
 
-        // Adjust screen content around system bars
         View root = findViewById(R.id.main_root);
 
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, insets) -> {
@@ -42,16 +40,13 @@ public class HomeActivity extends AppCompatActivity {
 
         bottomNavigation = findViewById(R.id.bottom_navigation);
 
-        // Load Home Screen
         if (savedInstanceState == null) {
             loadFragment(new HomeFragment());
         }
 
-        // Bottom Navigation Click Events
         bottomNavigation.setOnItemSelectedListener(item -> {
 
             Fragment selectedFragment;
-
             int itemId = item.getItemId();
 
             if (itemId == R.id.nav_home) {
@@ -60,23 +55,19 @@ public class HomeActivity extends AppCompatActivity {
 
             } else if (itemId == R.id.nav_explore) {
 
-                selectedFragment =
-                        SectionFragment.newInstance("Explore Fashion");
+                selectedFragment = new ExploreFragment();
 
             } else if (itemId == R.id.nav_wardrobe) {
 
-                selectedFragment =
-                        new WardrobeFragment();
+                selectedFragment = new WardrobeFragment();
 
             } else if (itemId == R.id.nav_planner) {
 
-                selectedFragment =
-                        SectionFragment.newInstance("Outfit Planner");
+                selectedFragment = new PlannerFragment();
 
             } else if (itemId == R.id.nav_profile) {
 
-                selectedFragment =
-                        SectionFragment.newInstance("My Profile");
+                selectedFragment = new ProfileFragment();
 
             } else {
                 return false;

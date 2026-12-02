@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="24dp">
+
+        <!-- Decorative Line -->
+        <View
+            android:layout_width="46dp"
+            android:layout_height="2dp"
+            android:background="@color/soft_brown"/>
+
+        <!-- Logo -->
+        <ImageView
+            android:id="@+id/welcome_logo"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_marginTop="28dp"
+            android:src="@drawable/stylemate_logo"
+            android:background="@drawable/logo_circle_background"
+            android:padding="23dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="StyleMate Logo"/>
+
+        <!-- Brand Name -->
+        <TextView
+            android:id="@+id/tv_brand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="StyleMate"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:letterSpacing="0.04"
+            android:textColor="@color/text_black"/>
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tv_tagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Your style, your story."
+            android:textSize="15sp"
+            android:fontFamily="serif"
+            android:textColor="@color/dark_brown"/>
+
+        <!-- Welcome Heading -->
+        <TextView
+            android:id="@+id/tv_welcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="42dp"
+            android:text="Discover Your\nPersonal Style"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:textColor="@color/text_black"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"/>
+
+        <!-- Description -->
+        <TextView
+            android:id="@+id/tv_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Organize your wardrobe, explore new looks and make every outfit uniquely yours."
+            android:textSize="14sp"
+            android:textColor="@color/soft_brown"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"/>
+
+        <!-- Buttons Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="34dp">
+
+            <!-- Create Account -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_create_account"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:text="CREATE ACCOUNT"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"
+                android:textColor="@color/white"
+                android:backgroundTint="@color/dark_brown"
+                app:cornerRadius="12dp"
+                app:elevation="2dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
+
+            <!-- Login -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_login"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:text="LOGIN"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"
+                android:textColor="@color/dark_brown"
+                android:backgroundTint="@color/cream"
+                app:strokeColor="@color/dark_brown"
+                app:strokeWidth="1dp"
+                app:cornerRadius="12dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"/>
+
+        </LinearLayout>
+
+        <!-- Footer -->
+        <TextView
+            android:id="@+id/tv_footer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:text="FASHION  •  AI  •  YOUR WARDROBE"
+            android:textSize="10sp"
+            android:letterSpacing="0.10"
+            android:textColor="@color/soft_brown"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+</ScrollView>

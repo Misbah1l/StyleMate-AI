@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "920170169104",
+    "project_id": "stylemate-ccad5",
+    "storage_bucket": "stylemate-ccad5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:920170169104:android:85c39651de2c11661e9b95",
+        "android_client_info": {
+          "package_name": "com.example.stylemate"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "920170169104-vkimoqtqrtaeuo91d4vorgffrlm2d72h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.stylemate",
+            "certificate_hash": "ef2ab8d2a3a2b5498cbc116c62ef91c153de50cd"
+          }
+        },
+        {
+          "client_id": "920170169104-phqn1tpn1e2h35o6r8q4i7p01380n7gu.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkkD2IVFQBiJsTmO090hDvjx7I1I55gIE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "920170169104-phqn1tpn1e2h35o6r8q4i7p01380n7gu.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

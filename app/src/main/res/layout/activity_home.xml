@@ -20,9 +20,10 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
+            android:gravity="top"
             android:orientation="horizontal">
 
+            <!-- App Branding -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -49,14 +50,69 @@
 
             </LinearLayout>
 
-            <ImageView
-                android:layout_width="54dp"
-                android:layout_height="54dp"
-                android:padding="9dp"
-                android:background="@drawable/logo_background"
-                android:src="@drawable/stylemate_logo"
-                android:scaleType="fitCenter"
-                android:contentDescription="StyleMate logo" />
+            <!-- Minimal Premium Profile Section -->
+            <LinearLayout
+                android:id="@+id/home_profile_button"
+                android:layout_width="76dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="1dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Open My Profile">
+
+                <!-- Outer Circular Border -->
+                <FrameLayout
+                    android:layout_width="62dp"
+                    android:layout_height="62dp"
+                    android:padding="3dp"
+                    android:background="@drawable/bg_home_profile_avatar">
+
+                    <!-- Inner Circular Avatar -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_home_profile_inner"
+                        android:clipToOutline="true">
+
+                        <ImageView
+                            android:id="@+id/iv_home_profile_photo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            android:contentDescription="Profile photo" />
+
+                        <TextView
+                            android:id="@+id/tv_home_avatar_initial"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:text="M"
+                            android:textColor="@color/dark_brown"
+                            android:textSize="25sp"
+                            android:textStyle="bold"
+                            android:fontFamily="serif" />
+
+                    </FrameLayout>
+
+                </FrameLayout>
+
+                <!-- Profile Label -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="7dp"
+                    android:text="MY PROFILE  ›"
+                    android:textColor="@color/dark_brown"
+                    android:textSize="9sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+            </LinearLayout>
 
         </LinearLayout>
 

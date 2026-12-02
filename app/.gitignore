@@ -1,1 +1,15 @@
+# Android module build files
 /build
+/captures
+/outputs
+
+# Native build files
+.externalNativeBuild/
+.cxx/
+
+# Local configuration
+local.properties
+
+# Generated files
+*.apk
+*.aab
