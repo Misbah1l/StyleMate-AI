@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream"
+    android:fillViewport="true"
+    android:clipToPadding="false"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="28dp"
+        android:paddingEnd="28dp"
+        android:paddingTop="38dp"
+        android:paddingBottom="38dp">
+
+        <!-- Brand Header -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/login_logo"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/stylemate_logo"
+                android:background="@drawable/logo_circle_background"
+                android:padding="14dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="StyleMate Logo"/>
+
+            <TextView
+                android:id="@+id/tv_login_brand"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="StyleMate"
+                android:textSize="27sp"
+                android:textStyle="bold"
+                android:fontFamily="serif"
+                android:textColor="@color/text_black"/>
+
+        </LinearLayout>
+
+        <!-- Heading -->
+        <TextView
+            android:id="@+id/tv_login_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="34dp"
+            android:text="Welcome Back"
+            android:textSize="29sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:textColor="@color/text_black"/>
+
+        <TextView
+            android:id="@+id/tv_login_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="7dp"
+            android:text="Sign in to continue your personal style journey."
+            android:textSize="14sp"
+            android:textColor="@color/soft_brown"
+            android:lineSpacingExtra="3dp"/>
+
+        <!-- Email -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_login_email"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="27dp"
+            app:boxStrokeColor="@color/dark_brown"
+            app:hintTextColor="@color/dark_brown"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_login_email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Email Address"
+                android:inputType="textEmailAddress"
+                android:maxLines="1"
+                android:textColor="@color/text_black"
+                android:textColorHint="@color/dark_brown"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Password -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_login_password"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            app:passwordToggleEnabled="true"
+            app:boxStrokeColor="@color/dark_brown"
+            app:hintTextColor="@color/dark_brown"
+            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusTopEnd="12dp"
+            app:boxCornerRadiusBottomStart="12dp"
+            app:boxCornerRadiusBottomEnd="12dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_login_password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:maxLines="1"
+                android:textColor="@color/text_black"
+                android:textColorHint="@color/dark_brown"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- Forgot Password -->
+        <TextView
+            android:id="@+id/tv_forgot_password"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="10dp"
+            android:padding="4dp"
+            android:text="Forgot Password?"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:textColor="@color/dark_brown"/>
+
+        <!-- Login Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_login"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="20dp"
+            android:text="LOGIN"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.10"
+            android:textColor="@color/white"
+            android:backgroundTint="@color/dark_brown"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:cornerRadius="12dp"
+            app:elevation="2dp"/>
+
+        <!-- Divider -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="23dp"
+            android:layout_marginBottom="18dp">
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@color/beige"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="14dp"
+                android:text="OR CONTINUE WITH"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:textColor="@color/soft_brown"/>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1"
+                android:background="@color/beige"/>
+
+        </LinearLayout>
+
+        <!-- Google Sign In -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_google_login"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:text="Continue with Google"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_black"
+            android:backgroundTint="@color/white"
+            app:strokeColor="@color/beige"
+            app:strokeWidth="1dp"
+            app:cornerRadius="12dp"
+            app:icon="@drawable/ic_google"
+            app:iconGravity="textStart"
+            app:iconTint="@null"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"/>
+
+        <!-- Create Account -->
+        <TextView
+            android:id="@+id/tv_create_account"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="23dp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="Don't have an account? Sign Up"
+            android:textSize="14sp"
+            android:textColor="@color/dark_brown"/>
+
+        <!-- Footer -->
+        <TextView
+            android:id="@+id/tv_login_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:text="FASHION  •  AI  •  YOUR WARDROBE"
+            android:textSize="10sp"
+            android:letterSpacing="0.10"
+            android:textColor="@color/soft_brown"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+</ScrollView>

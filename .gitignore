@@ -1,4 +1,4 @@
-﻿# Python virtual environment
+# Python virtual environment
 stylemate_env/
 venv/
 .venv/
@@ -7,7 +7,7 @@ venv/
 __pycache__/
 *.py[cod]
 
-# Dataset images and downloaded data
+# Dataset images and downloaded data (root directories only)
 /dataset/
 /dataset_preview/
 /downloads/
@@ -19,11 +19,45 @@ StyleMate_Cleaned_Dataset.tar
 # Jupyter temporary files
 .ipynb_checkpoints/
 
-# IDE files
-.vscode/
+# Android Studio
 .idea/
+*.iml
 
-# OS files
+# Gradle
+.gradle/
+**/build/
+
+# Local configuration
+local.properties
+
+# Android build files
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE generated files
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.vscode/
+
+# Java crash logs
+*.log
+hs_err_pid*
+replay_pid*
+
+# APK and AAB files
+*.apk
+*.aab
+
+# Keystore files
+*.jks
+*.keystore
+
+# Operating system files
 .DS_Store
 Thumbs.db
 

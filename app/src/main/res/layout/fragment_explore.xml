@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/cream"
+    android:fillViewport="true"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="22dp"
+        android:paddingBottom="28dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="THE STYLE EDIT"
+            android:textColor="@color/soft_brown"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.2" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Discover your\nnext look."
+            android:textColor="@color/text_black"
+            android:textSize="34sp"
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:lineSpacingExtra="1dp"
+            android:layout_marginTop="9dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="A little inspiration for your everyday style."
+            android:textColor="@color/soft_brown"
+            android:textSize="14sp"
+            android:layout_marginTop="7dp" />
+
+        <!-- Featured Collection -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="158dp"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/logo_background"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CURATED COLLECTION"
+                android:textColor="@color/beige"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.16" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Effortless elegance."
+                android:textColor="@color/cream"
+                android:textSize="25sp"
+                android:fontFamily="serif"
+                android:textStyle="bold"
+                android:layout_marginTop="9dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Explore timeless pieces and fresh inspiration."
+                android:textColor="@color/beige"
+                android:textSize="12sp"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+        <!-- Search -->
+
+        <EditText
+            android:id="@+id/et_explore_search"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="25dp"
+            android:background="@drawable/search_background"
+            android:drawableStart="@android:drawable/ic_menu_search"
+            android:drawablePadding="12dp"
+            android:hint="Search styles, outfits, categories..."
+            android:paddingStart="15dp"
+            android:paddingEnd="15dp"
+            android:singleLine="true"
+            android:inputType="text"
+            android:textColor="@color/text_black"
+            android:textColorHint="@color/soft_brown"
+            android:textSize="13sp" />
+
+        <!-- Categories -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Explore by category"
+            android:textColor="@color/text_black"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:layout_marginTop="29dp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_explore_all"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:text="All"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:backgroundTint="@color/dark_brown" />
+
+                <Button
+                    android:id="@+id/btn_explore_tops"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:text="Tops"
+                    android:textAllCaps="false"
+                    android:textColor="@color/dark_brown"
+                    android:backgroundTint="@color/beige" />
+
+                <Button
+                    android:id="@+id/btn_explore_bottoms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:text="Bottoms"
+                    android:textAllCaps="false"
+                    android:textColor="@color/dark_brown"
+                    android:backgroundTint="@color/beige" />
+
+                <Button
+                    android:id="@+id/btn_explore_dresses"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:text="Dresses"
+                    android:textAllCaps="false"
+                    android:textColor="@color/dark_brown"
+                    android:backgroundTint="@color/beige" />
+
+                <Button
+                    android:id="@+id/btn_explore_shoes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:text="Shoes"
+                    android:textAllCaps="false"
+                    android:textColor="@color/dark_brown"
+                    android:backgroundTint="@color/beige" />
+
+                <Button
+                    android:id="@+id/btn_explore_accessories"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginStart="7dp"
+                    android:text="Accessories"
+                    android:textAllCaps="false"
+                    android:textColor="@color/dark_brown"
+                    android:backgroundTint="@color/beige" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Discovery Grid -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Curated for you"
+            android:textColor="@color/text_black"
+            android:textSize="21sp"
+            android:textStyle="bold"
+            android:fontFamily="serif"
+            android:layout_marginTop="28dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Pieces and ideas worth exploring."
+            android:textColor="@color/soft_brown"
+            android:textSize="13sp"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/tv_explore_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No fashion items found."
+            android:textColor="@color/soft_brown"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:padding="30dp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_explore"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
+            android:nestedScrollingEnabled="false"
+            android:clipToPadding="false" />
+
+    </LinearLayout>
+
+</ScrollView>
