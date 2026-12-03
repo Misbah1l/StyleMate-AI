@@ -1,0 +1,49 @@
+{
+    "items": [
+        {
+            "name": "White Shirt",
+            "category": "Tops",
+            "color": "White"
+        },
+        {
+            "name": "Black T-Shirt",
+            "category": "Tops",
+            "color": "Black"
+        },
+        {
+            "name": "Blue Jeans",
+            "category": "Bottoms",
+            "color": "Blue"
+        },
+        {
+            "name": "Beige Trousers",
+            "category": "Bottoms",
+            "color": "Beige"
+        },
+        {
+            "name": "Black Trousers",
+            "category": "Bottoms",
+            "color": "Black"
+        },
+        {
+            "name": "White Sneakers",
+            "category": "Shoes",
+            "color": "White"
+        },
+        {
+            "name": "Beige Blazer",
+            "category": "Outerwear",
+            "color": "Beige"
+        },
+        {
+            "name": "Black Handbag",
+            "category": "Accessories",
+            "color": "Black"
+        },
+        {
+            "name": "Floral Midi Dress",
+            "category": "Dresses",
+            "color": "Floral"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+﻿# Python virtual environment
+stylemate_env/
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Dataset images and downloaded data
+/dataset/
+/dataset_preview/
+/downloads/
+/conflict_previews/
+
+# Large archive
+StyleMate_Cleaned_Dataset.tar
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# TensorFlow temporary/checkpoint files
+*.ckpt
+*.checkpoint
+checkpoint

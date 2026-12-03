@@ -1,0 +1,380 @@
+text,intent
+Hello,greeting
+Hi there,greeting
+How are you?,greeting
+Can you suggest an outfit?,outfit_recommendation
+What should I wear today?,outfit_recommendation
+Suggest something for university,occasion_styling
+What should I wear to a party?,occasion_styling
+Which colors go well together?,color_matching
+Can you match my clothes?,color_matching
+What clothes do I have in my wardrobe?,wardrobe_query
+Give me some fashion advice,fashion_advice
+What should I wear in cold weather?,weather_styling
+Can I wear jeans with a white shirt?,clothing_combinations
+Suggest something different,follow_up
+Thank you,thanks
+Goodbye,goodbye
+Hello StyleMate,greeting
+Hey,greeting
+Hey there,greeting
+Good morning,greeting
+Good evening,greeting
+Hi assistant,greeting
+Hello how are you,greeting
+Can we chat,greeting
+Are you available,greeting
+Let's talk about fashion,greeting
+Hi fashion assistant,greeting
+What's up,greeting
+Help me choose an outfit,outfit_recommendation
+Suggest a stylish outfit for me,outfit_recommendation
+I need an outfit idea,outfit_recommendation
+What outfit would look good today,outfit_recommendation
+Give me a nice outfit combination,outfit_recommendation
+I don't know what to wear,outfit_recommendation
+Help me style my clothes,outfit_recommendation
+Recommend a complete outfit,outfit_recommendation
+I need something fashionable,outfit_recommendation
+Give me a trendy look,outfit_recommendation
+Suggest an everyday outfit,outfit_recommendation
+What would you recommend wearing,outfit_recommendation
+What should I wear for a wedding,occasion_styling
+Suggest an outfit for a birthday party,occasion_styling
+I need university outfit ideas,occasion_styling
+Help me dress for an interview,occasion_styling
+What can I wear to a dinner,occasion_styling
+Suggest a formal outfit,occasion_styling
+I need a casual party look,occasion_styling
+What should I wear for a family gathering,occasion_styling
+Suggest an outfit for a picnic,occasion_styling
+Help me choose clothes for a special event,occasion_styling
+What is suitable for a graduation ceremony,occasion_styling
+Suggest a smart casual look,occasion_styling
+Does beige go with black,color_matching
+Which colors match navy blue,color_matching
+Suggest a color combination,color_matching
+What colors look good with white,color_matching
+Can I combine brown and cream,color_matching
+Which colors complement green,color_matching
+Help me coordinate outfit colors,color_matching
+What goes well with grey,color_matching
+Suggest some neutral color combinations,color_matching
+Does pink match white,color_matching
+Which colors should I avoid combining,color_matching
+How can I create a balanced color palette,color_matching
+Show me my wardrobe items,wardrobe_query
+What outfits can I make from my clothes,wardrobe_query
+Which tops do I have,wardrobe_query
+Do I have any dresses saved,wardrobe_query
+What shoes are in my wardrobe,wardrobe_query
+Suggest something using my existing clothes,wardrobe_query
+Can you check my available clothing,wardrobe_query
+Help me use clothes I already own,wardrobe_query
+What can I wear from my wardrobe,wardrobe_query
+Find matching clothes in my wardrobe,wardrobe_query
+Give me some styling tips,fashion_advice
+How can I improve my outfit,fashion_advice
+How do I dress more elegantly,fashion_advice
+Give me fashion advice,fashion_advice
+How can I make a simple outfit stylish,fashion_advice
+What are some timeless fashion tips,fashion_advice
+How do I accessorize an outfit,fashion_advice
+How can I create a balanced look,fashion_advice
+What makes an outfit look coordinated,fashion_advice
+Give me tips for everyday styling,fashion_advice
+How should I layer my clothes,fashion_advice
+What are common styling mistakes,fashion_advice
+What should I wear on a rainy day,weather_styling
+Suggest clothes for hot weather,weather_styling
+What is suitable for winter,weather_styling
+Help me dress for cold weather,weather_styling
+What should I wear on a warm day,weather_styling
+Suggest a comfortable summer outfit,weather_styling
+What clothes are suitable for autumn,weather_styling
+How should I dress in windy weather,weather_styling
+Suggest a light outfit for summer,weather_styling
+What should I wear when it is chilly,weather_styling
+Can I wear a skirt with a sweater,clothing_combinations
+Does a white shirt go with blue jeans,clothing_combinations
+Can I pair trousers with sneakers,clothing_combinations
+What can I wear with a denim jacket,clothing_combinations
+Can I combine a dress with boots,clothing_combinations
+Suggest combinations with black pants,clothing_combinations
+What goes well with a beige top,clothing_combinations
+Can I wear a blazer with jeans,clothing_combinations
+How can I style wide leg trousers,clothing_combinations
+What can I pair with a long skirt,clothing_combinations
+Suggest a combination with a white blouse,clothing_combinations
+Can I wear sneakers with a dress,clothing_combinations
+Can you suggest another option,follow_up
+Give me more choices,follow_up
+What about another color,follow_up
+Can you make it more casual,follow_up
+Suggest something simpler,follow_up
+Can you explain that further,follow_up
+What else would work,follow_up
+Give me a different combination,follow_up
+Can you change the shoes,follow_up
+Suggest another style,follow_up
+I really enjoy fashion,fashion_conversation
+I want to learn more about styling,fashion_conversation
+Let's discuss clothing trends,fashion_conversation
+I like minimalist fashion,fashion_conversation
+What makes fashion interesting,fashion_conversation
+I prefer simple outfits,fashion_conversation
+I want to explore different styles,fashion_conversation
+Tell me about timeless fashion,fashion_conversation
+I am interested in color theory,fashion_conversation
+How does personal style develop,fashion_conversation
+I want to experiment with my style,fashion_conversation
+Let's talk about outfit aesthetics,fashion_conversation
+Thanks a lot,thanks
+Thank you so much,thanks
+That was helpful,thanks
+I appreciate your help,thanks
+Thanks for the suggestion,thanks
+Great advice thank you,thanks
+Bye,goodbye
+See you later,goodbye
+Talk to you later,goodbye
+Goodbye assistant,goodbye
+I will come back later,goodbye
+That's all for now,goodbye
+Tell me about computer programming,unknown
+How does a car engine work,unknown
+What is the capital of Japan,unknown
+Explain quantum physics,unknown
+Help me solve a mathematics problem,unknown
+What is the latest football score,unknown
+Assalam o alaikum,greeting
+Salam,greeting
+Kya haal hai,greeting
+Hello kya haal hai,greeting
+Fashion assistant kaisi ho,greeting
+Mujhe koi acha outfit suggest karo,outfit_recommendation
+Aaj kya pehnu,outfit_recommendation
+Mere liye outfit choose karo,outfit_recommendation
+Koi stylish combination batao,outfit_recommendation
+Mujhe daily wear outfit chahiye,outfit_recommendation
+Kuch acha pehnne ka idea do,outfit_recommendation
+Mujhe outfit select karne mein help karo,outfit_recommendation
+Aaj ke liye koi look suggest karo,outfit_recommendation
+University ke liye kya pehnu,occasion_styling
+Party mein kya pehnna chahiye,occasion_styling
+Wedding ke liye outfit suggest karo,occasion_styling
+Dinner ke liye koi acha dress batao,occasion_styling
+Formal event ke liye kya pehnu,occasion_styling
+Birthday party ke liye outfit batao,occasion_styling
+Interview ke liye dressing suggest karo,occasion_styling
+Black ke sath konsa color acha lagta hai,color_matching
+Beige ke sath kya match hoga,color_matching
+White ke sath konsa color pehnu,color_matching
+Colors matching mein help karo,color_matching
+Brown aur cream sath ache lagenge,color_matching
+Blue ke sath konsa color match karega,color_matching
+Mujhe color combination suggest karo,color_matching
+Meri wardrobe mein kya clothes hain,wardrobe_query
+Mere kapron se outfit banao,wardrobe_query
+Mere paas kon se dresses hain,wardrobe_query
+Meri wardrobe check karo,wardrobe_query
+Mere existing clothes use karo,wardrobe_query
+Mere paas available kapron se look suggest karo,wardrobe_query
+Mujhe fashion tips do,fashion_advice
+Apna style kaise improve karun,fashion_advice
+Outfit ko stylish kaise banaun,fashion_advice
+Accessories kaise select karun,fashion_advice
+Mujhe dressing advice chahiye,fashion_advice
+Simple outfit ko attractive kaise banaun,fashion_advice
+Garmi mein kya pehnu,weather_styling
+Sardi ke liye outfit suggest karo,weather_styling
+Barish mein kya pehnna chahiye,weather_styling
+Thanday mausam ke liye clothes batao,weather_styling
+Summer ke liye comfortable outfit suggest karo,weather_styling
+Jeans ke sath kya pehnu,clothing_combinations
+White shirt ke sath kya acha lagega,clothing_combinations
+Black pants ke sath konsa top pehnu,clothing_combinations
+Skirt ke sath sweater pehn sakti hun,clothing_combinations
+Denim jacket ko kaise style karun,clothing_combinations
+Beige top ke sath kya match hoga,clothing_combinations
+Koi aur option batao,follow_up
+Is se different kuch suggest karo,follow_up
+Aur ideas do,follow_up
+Koi simple combination batao,follow_up
+Iska koi aur color option hai,follow_up
+Thora aur explain karo,follow_up
+Shukriya,thanks
+Bohat acha suggestion hai,thanks
+Thanks help ke liye,thanks
+Bohat meherbani,thanks
+Acha mashwara diya,thanks
+Allah hafiz,goodbye
+Phir milte hain,goodbye
+Abhi ke liye itna hi,goodbye
+Baad mein baat karte hain,goodbye
+Mujhe fashion ka bohat shoq hai,fashion_conversation
+Mujhe styling seekhni hai,fashion_conversation
+Mujhe simple fashion pasand hai,fashion_conversation
+Fashion trends discuss karte hain,fashion_conversation
+Main apna personal style develop karna chahti hun,fashion_conversation
+Mujhe different outfits explore karne hain,fashion_conversation
+Mujhe maths ka question solve karna hai,unknown
+Computer programming samjhao,unknown
+Pakistan ki history batao,unknown
+Football ka score kya hai,unknown
+Suggest a casual everyday outfit,outfit_recommendation
+What should I wear for a normal day?,outfit_recommendation
+Give me a simple daily outfit idea,outfit_recommendation
+I need an outfit suggestion,outfit_recommendation
+Mujhe daily wear ke liye outfit suggest karo,outfit_recommendation
+Aaj ke liye koi simple outfit batao,outfit_recommendation
+Mujhe casual look banana hai,outfit_recommendation
+Koi acha sa everyday outfit suggest karo,outfit_recommendation
+Main aaj kya outfit pehnu?,outfit_recommendation
+Mujhe ek stylish casual look chahiye,outfit_recommendation
+Give me an outfit idea for today,outfit_recommendation
+Recommend a comfortable outfit,outfit_recommendation
+What should I wear in rainy weather?,weather_styling
+Suggest clothes for a cold day,weather_styling
+What outfit is suitable for hot weather?,weather_styling
+How should I dress when it is windy?,weather_styling
+Suggest an outfit according to today's temperature,weather_styling
+Aaj barish ke mausam mein kya pehnu?,weather_styling
+Thand ke mausam ke liye outfit suggest karo,weather_styling
+Garmi mein kis tarah ke kapray pehnay chahiye?,weather_styling
+"Aaj mausam thanda hai, kya pehnu?",weather_styling
+Rainy day ke liye dressing ideas do,weather_styling
+Weather ke mutabiq kapray suggest karo,weather_styling
+Dhoop aur garmi mein comfortable outfit kya hoga?,weather_styling
+What should I wear to a wedding?,occasion_styling
+I need a formal outfit for a meeting,occasion_styling
+What should I wear to a dinner event?,occasion_styling
+Suggest clothes for a family gathering,occasion_styling
+Wedding ke liye outfit ideas do,occasion_styling
+Birthday party mein kya pehnna chahiye?,occasion_styling
+University presentation ke liye formal look suggest karo,occasion_styling
+Dinner party ke liye dress suggest karo,occasion_styling
+Eid ke liye koi acha outfit batao,occasion_styling
+Office event ke liye dressing ideas do,occasion_styling
+Mujhe engagement function ke liye outfit chahiye,occasion_styling
+How can I improve my personal style?,fashion_advice
+Give me some basic fashion tips,fashion_advice
+How can I make my outfits look more elegant?,fashion_advice
+What are some common fashion mistakes to avoid?,fashion_advice
+How do I create a balanced outfit?,fashion_advice
+Apna fashion sense kaise improve karun?,fashion_advice
+Stylish dikhne ke liye kuch tips do,fashion_advice
+Outfit ko elegant kaise banaya ja sakta hai?,fashion_advice
+Accessories ko properly style kaise karun?,fashion_advice
+Fashion ke basic rules samjhao,fashion_advice
+Mujhe dressing improve karne ke tips chahiye,fashion_advice
+Simple outfit ko stylish kaise banayein?,fashion_advice
+I really enjoy experimenting with fashion,fashion_conversation
+I prefer simple and minimal outfits,fashion_conversation
+What is your opinion about minimalist fashion?,fashion_conversation
+I like wearing traditional clothes,fashion_conversation
+I want to explore different fashion styles,fashion_conversation
+Mujhe minimal fashion bohat pasand hai,fashion_conversation
+Mujhe traditional aur modern fashion dono pasand hain,fashion_conversation
+Fashion trends ke bare mein baat karte hain,fashion_conversation
+Mera style simple aur classy hai,fashion_conversation
+Mujhe naye fashion styles explore karna acha lagta hai,fashion_conversation
+I love combining classic and modern fashion,fashion_conversation
+What kind of fashion styles are popular?,fashion_conversation
+Can you solve this mathematics problem?,unknown
+Explain how computer networks work,unknown
+Tell me about the history of Pakistan,unknown
+Write a program in Python,unknown
+What is the capital of Japan?,unknown
+Mujhe mathematics ka question solve karna hai,unknown
+Computer science kya hoti hai?,unknown
+Pakistan ki history ke bare mein batao,unknown
+Mujhe Python programming seekhni hai,unknown
+Aaj cricket match ka score kya hai?,unknown
+Explain database management systems,unknown
+Mujhe English grammar samjhao,unknown
+"Allah Hafiz, phir baat hogi",goodbye
+Khuda Hafiz,goodbye
+Talk to you soon,goodbye
+I have to go now,goodbye
+I am leaving now,goodbye
+See you tomorrow,goodbye
+Bye for now,goodbye
+We will talk later,goodbye
+"Take care, goodbye",goodbye
+Ab main chalti hoon,goodbye
+Filhal ke liye Allah Hafiz,goodbye
+Phir kisi din baat karenge,goodbye
+Chat khatam karte hain,goodbye
+"Good night, bye",goodbye
+I will talk to you another time,goodbye
+Can you recommend one more outfit?,follow_up
+Show me another suggestion,follow_up
+Can you suggest a new combination?,follow_up
+Give me some alternative ideas,follow_up
+What other options do I have?,follow_up
+Can you change this outfit idea?,follow_up
+Suggest a different style please,follow_up
+Is there another way to style it?,follow_up
+Aur koi outfit suggest karo,follow_up
+Mujhe ek aur option chahiye,follow_up
+Kuch aur combinations batao,follow_up
+Iske ilawa kya pehen sakti hoon?,follow_up
+Thora aur detail mein batao,follow_up
+Kya koi alternative available hai?,follow_up
+Pehla option change karo,follow_up
+Explain the process of photosynthesis,unknown
+How does the internet work?,unknown
+What are the planets in our solar system?,unknown
+Explain the human digestive system,unknown
+Who invented the telephone?,unknown
+Tell me about artificial intelligence in general,unknown
+What is machine learning?,unknown
+Explain the water cycle,unknown
+How do airplanes fly?,unknown
+What causes earthquakes?,unknown
+Mujhe biology ka topic samjhao,unknown
+Solar system ke planets ke naam batao,unknown
+Internet kaise kaam karta hai?,unknown
+Human digestive system explain karo,unknown
+Mujhe science ka question solve karna hai,unknown
+Computer hardware ke bare mein batao,unknown
+Mobile phone kaise kaam karta hai?,unknown
+Mujhe geography samajhni hai,unknown
+World history ke bare mein batao,unknown
+English essay likhne mein help karo,unknown
+Put together a complete look for me,outfit_recommendation
+I want a comfortable outfit for the day,outfit_recommendation
+Help me pick clothes for today,outfit_recommendation
+Give me a fresh outfit combination,outfit_recommendation
+Suggest a simple but fashionable look,outfit_recommendation
+I need inspiration for my next outfit,outfit_recommendation
+What would be a nice casual look?,outfit_recommendation
+Choose a stylish combination for me,outfit_recommendation
+Mujhe aaj ka complete look suggest karo,outfit_recommendation
+Mere liye koi comfortable outfit choose karo,outfit_recommendation
+Aaj kuch different pehnne ka idea do,outfit_recommendation
+Mujhe simple aur stylish combination chahiye,outfit_recommendation
+Koi decent sa look suggest karo,outfit_recommendation
+Mujhe apne kapron se outfit banana hai,outfit_recommendation
+Aaj ke liye complete dressing idea do,outfit_recommendation
+"Suggest a casual outfit for everyday wear",outfit_recommendation
+"Give me a relaxed daily outfit",outfit_recommendation
+"Mujhe casual kapron ka combination batao",outfit_recommendation
+"What can I wear for a normal day",outfit_recommendation
+"Suggest a comfortable casual look",outfit_recommendation
+"What should I wear when it rains",weather_styling
+"Suggest clothes for rainy weather",weather_styling
+"Barish ke mausam mein kya pehnna chahiye",weather_styling
+"What should I wear during winter",weather_styling
+"Suggest a summer outfit",weather_styling
+"What clothes are suitable for hot weather",weather_styling
+"Garmi ke mausam mein kya pehnu",weather_styling
+"Which jeans go with a white shirt",clothing_combinations
+"White shirt ke saath blue jeans achi lagengi",clothing_combinations
+"How do I style white jeans and a shirt",clothing_combinations
+"What goes well with black trousers",clothing_combinations
+"Tell me some wardrobe essentials",fashion_advice
+"What basic clothes should everyone have",fashion_advice
+"How can I build a minimal wardrobe",fashion_advice
+"Give me some everyday fashion tips",fashion_advice
