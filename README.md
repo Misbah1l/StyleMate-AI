@@ -1,5 +1,10 @@
-# ✦ StyleMate-AI
-### Your Style. Your Story. Your Smart Wardrobe.
+<div align="center">
+
+<h1>✦ StyleMate-AI</h1>
+
+<h3>Your Style. Your Story. Your Smart Wardrobe.</h3>
+
+</div>
 
 <p align="center">
   <strong>An AI-Powered Fashion Styling & Digital Wardrobe Platform</strong>
