@@ -1,8 +1,7 @@
 package com.example.stylemate;
 
-import android.content.Context;
-import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,20 +14,33 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class AssistantFragment extends Fragment {
+
+    private static final String TAG = "StyleMateAPI";
+
+    private static final String API_URL =
+            "http://192.168.0.104:5000/chat";
 
     private LinearLayout chatContainer;
     private ScrollView chatScrollView;
     private EditText messageInput;
+    private TextView sendButton;
 
-    private final List<String> wardrobeItems = new ArrayList<>();
+    private ExecutorService networkExecutor;
+
+    private boolean isRequestInProgress = false;
 
     public AssistantFragment() {
         // Required empty constructor
@@ -67,7 +79,7 @@ public class AssistantFragment extends Fragment {
                 R.id.assistant_message_input
         );
 
-        TextView sendButton = view.findViewById(
+        sendButton = view.findViewById(
                 R.id.assistant_send_button
         );
 
@@ -83,15 +95,17 @@ public class AssistantFragment extends Fragment {
                 R.id.suggestion_colors
         );
 
-        loadWardrobe();
+        networkExecutor = Executors.newSingleThreadExecutor();
 
         showWelcomeMessage();
 
-        sendButton.setOnClickListener(v -> sendMessage());
+        sendButton.setOnClickListener(v ->
+                sendMessage()
+        );
 
         suggestionCasual.setOnClickListener(v ->
                 sendSuggestedMessage(
-                        "Suggest a casual outfit"
+                        "Suggest a casual outfit from my wardrobe."
                 )
         );
 
@@ -120,6 +134,10 @@ public class AssistantFragment extends Fragment {
 
     private void sendMessage() {
 
+        if (isRequestInProgress) {
+            return;
+        }
+
         String message = messageInput.getText()
                 .toString()
                 .trim();
@@ -131,241 +149,234 @@ public class AssistantFragment extends Fragment {
 
         messageInput.setText("");
 
-        addUserMessage(message);
-
-        String response = generateResponse(message);
-
-        addAssistantMessage(response);
+        sendToChatbot(message);
     }
 
     private void sendSuggestedMessage(String message) {
 
-        addUserMessage(message);
+        if (isRequestInProgress) {
+            return;
+        }
 
-        String response = generateResponse(message);
-
-        addAssistantMessage(response);
+        sendToChatbot(message);
     }
 
-    private void loadWardrobe() {
+    private void sendToChatbot(String message) {
 
-        wardrobeItems.clear();
+        if (!isAdded() || networkExecutor == null) {
+            return;
+        }
 
-        SharedPreferences preferences =
-                requireContext().getSharedPreferences(
-                        "StyleMateWardrobe",
-                        Context.MODE_PRIVATE
+        isRequestInProgress = true;
+
+        sendButton.setEnabled(false);
+        sendButton.setAlpha(0.6f);
+
+        addUserMessage(message);
+
+        addAssistantMessage("StyleMate is thinking...");
+
+        int loadingMessageIndex =
+                chatContainer.getChildCount() - 1;
+
+        networkExecutor.execute(() -> {
+
+            String response;
+
+            try {
+
+                Log.d(TAG, "Sending chat request to: " + API_URL);
+
+                response = getChatbotResponse(message);
+
+                Log.d(TAG, "Chat API response received successfully.");
+
+            } catch (Exception e) {
+
+                Log.e(
+                        TAG,
+                        "Chat API request failed",
+                        e
                 );
 
-        String savedItems = preferences.getString(
-                "clothing_items",
-                "[]"
-        );
+                response =
+                        "I couldn't connect to the StyleMate AI server.\n\n" +
+                                "Please check the connection and try again.";
+            }
+
+            final String finalResponse = response;
+
+            if (!isAdded()) {
+                return;
+            }
+
+            requireActivity().runOnUiThread(() -> {
+
+                if (!isAdded() || chatContainer == null) {
+                    return;
+                }
+
+                if (loadingMessageIndex >= 0 &&
+                        loadingMessageIndex < chatContainer.getChildCount()) {
+
+                    chatContainer.removeViewAt(
+                            loadingMessageIndex
+                    );
+                }
+
+                addAssistantMessage(finalResponse);
+
+                isRequestInProgress = false;
+
+                if (sendButton != null) {
+                    sendButton.setEnabled(true);
+                    sendButton.setAlpha(1.0f);
+                }
+            });
+        });
+    }
+
+    private String getChatbotResponse(String message)
+            throws Exception {
+
+        HttpURLConnection connection = null;
 
         try {
 
-            JSONArray array = new JSONArray(savedItems);
+            URL url = new URL(API_URL);
 
-            for (int i = 0; i < array.length(); i++) {
+            connection = (HttpURLConnection)
+                    url.openConnection();
 
-                JSONObject item = array.getJSONObject(i);
+            connection.setRequestMethod("POST");
 
-                String name = item.optString("name", "");
-                String category = item.optString("category", "");
+            connection.setConnectTimeout(10000);
+            connection.setReadTimeout(30000);
 
-                if (!name.trim().isEmpty()) {
+            connection.setDoOutput(true);
 
-                    String displayName = name;
+            connection.setRequestProperty(
+                    "Content-Type",
+                    "application/json; charset=UTF-8"
+            );
 
-                    if (!category.trim().isEmpty()) {
-                        displayName += " (" + category + ")";
-                    }
+            connection.setRequestProperty(
+                    "Accept",
+                    "application/json"
+            );
 
-                    wardrobeItems.add(displayName);
+            JSONObject requestBody = new JSONObject();
+
+            requestBody.put(
+                    "message",
+                    message
+            );
+
+            byte[] requestBytes = requestBody
+                    .toString()
+                    .getBytes(StandardCharsets.UTF_8);
+
+            try (OutputStream outputStream =
+                         connection.getOutputStream()) {
+
+                outputStream.write(requestBytes);
+                outputStream.flush();
+            }
+
+            int responseCode =
+                    connection.getResponseCode();
+
+            Log.d(
+                    TAG,
+                    "HTTP response code: " + responseCode
+            );
+
+            InputStream inputStream;
+
+            if (responseCode >= 200 &&
+                    responseCode < 300) {
+
+                inputStream = connection.getInputStream();
+
+            } else {
+
+                inputStream = connection.getErrorStream();
+
+                if (inputStream == null) {
+                    throw new Exception(
+                            "Server returned HTTP " + responseCode
+                    );
                 }
             }
 
-        } catch (Exception e) {
-            wardrobeItems.clear();
-        }
-    }
+            StringBuilder responseBuilder =
+                    new StringBuilder();
 
-    private String generateResponse(String message) {
+            try (BufferedReader reader =
+                         new BufferedReader(
+                                 new InputStreamReader(
+                                         inputStream,
+                                         StandardCharsets.UTF_8
+                                 )
+                         )) {
 
-        String text = message.toLowerCase(Locale.ROOT);
+                String line;
 
-        if (containsAny(text,
-                "university", "college", "campus", "class")) {
+                while ((line = reader.readLine()) != null) {
 
-            return suggestOutfit(
-                    "University",
-                    "For university, try a comfortable and polished outfit. " +
-                            "Choose breathable clothing and comfortable shoes."
-            );
-        }
-
-        if (containsAny(text,
-                "party", "birthday", "celebration")) {
-
-            return suggestOutfit(
-                    "Party",
-                    "For a party, choose a stylish outfit that feels " +
-                            "comfortable and suits the event. " +
-                            "You can add a simple accessory to complete the look."
-            );
-        }
-
-        if (containsAny(text,
-                "office", "work", "meeting")) {
-
-            return suggestOutfit(
-                    "Office",
-                    "For an office or meeting, try a neat shirt or blouse " +
-                            "with tailored trousers or a skirt. " +
-                            "Keep the colors coordinated for a polished look."
-            );
-        }
-
-        if (containsAny(text,
-                "formal", "wedding", "ceremony")) {
-
-            return suggestOutfit(
-                    "Formal",
-                    "For a formal event, consider a dress, a coordinated " +
-                            "traditional outfit, or a tailored combination. " +
-                            "Elegant neutral colors can work well."
-            );
-        }
-
-        if (containsAny(text,
-                "casual", "everyday", "daily")) {
-
-            return suggestOutfit(
-                    "Casual",
-                    "For a casual look, pair a comfortable top with jeans " +
-                            "or trousers. Add sneakers or flats for an easy " +
-                            "everyday outfit."
-            );
-        }
-
-        if (containsAny(text,
-                "color", "colour", "match", "matching")) {
-
-            return "For easy color matching, try these combinations:\n\n" +
-                    "• Cream + beige\n" +
-                    "• White + blue denim\n" +
-                    "• Brown + ivory\n" +
-                    "• Black + grey\n" +
-                    "• Olive + cream\n\n" +
-                    "You can also choose one main color and keep the " +
-                    "remaining pieces in neutral shades.";
-        }
-
-        if (containsAny(text,
-                "wardrobe", "closet", "my clothes", "my clothing")) {
-
-            return getWardrobeResponse();
-        }
-
-        if (containsAny(text, "hello", "hi", "hey")) {
-
-            return "Hello! Tell me the occasion, style, or clothing " +
-                    "items you're planning to wear. I'll help you " +
-                    "put together an outfit.";
-        }
-
-        return "I can help you with outfit ideas, occasion-based " +
-                "styling, wardrobe combinations, and color matching.\n\n" +
-                "Try asking:\n" +
-                "• What should I wear to university?\n" +
-                "• Suggest a casual outfit\n" +
-                "• Help me match clothing colors\n" +
-                "• Suggest an outfit for a party";
-    }
-
-    private String suggestOutfit(
-            String occasion,
-            String generalAdvice) {
-
-        StringBuilder response = new StringBuilder();
-
-        response.append(generalAdvice);
-
-        if (!wardrobeItems.isEmpty()) {
-
-            response.append(
-                    "\n\nFrom your wardrobe, you could consider:"
-            );
-
-            int count = Math.min(wardrobeItems.size(), 4);
-
-            for (int i = 0; i < count; i++) {
-
-                response.append("\n• ")
-                        .append(wardrobeItems.get(i));
+                    responseBuilder.append(line);
+                }
             }
 
-            response.append(
-                            "\n\nTry combining suitable pieces from these " +
-                                    "items for your "
-                    ).append(occasion.toLowerCase(Locale.ROOT))
-                    .append(" look.");
+            JSONObject responseJson =
+                    new JSONObject(
+                            responseBuilder.toString()
+                    );
 
-        } else {
+            if (responseCode < 200 ||
+                    responseCode >= 300) {
 
-            response.append(
-                    "\n\nYour digital wardrobe is currently empty. " +
-                            "Add clothing items to your Wardrobe so I can " +
-                            "include them in future suggestions."
-            );
-        }
+                String error = responseJson.optString(
+                        "error",
+                        "The chatbot server returned an error."
+                );
 
-        return response.toString();
-    }
+                throw new Exception(error);
+            }
 
-    private String getWardrobeResponse() {
+            boolean success =
+                    responseJson.optBoolean(
+                            "success",
+                            false
+                    );
 
-        if (wardrobeItems.isEmpty()) {
+            if (!success) {
 
-            return "Your digital wardrobe doesn't have any saved " +
-                    "clothing items yet.\n\n" +
-                    "Open My Digital Wardrobe and add some items. " +
-                    "Then I can use them when suggesting outfits.";
-        }
+                return responseJson.optString(
+                        "error",
+                        "Sorry, I couldn't generate a response."
+                );
+            }
 
-        StringBuilder response = new StringBuilder();
+            String chatbotResponse =
+                    responseJson.optString(
+                            "response",
+                            ""
+                    );
 
-        response.append(
-                "I found these items in your digital wardrobe:\n\n"
-        );
+            if (chatbotResponse.trim().isEmpty()) {
 
-        for (String item : wardrobeItems) {
+                return "I received an empty response. Please try again.";
+            }
 
-            response.append("• ")
-                    .append(item)
-                    .append("\n");
-        }
+            return chatbotResponse;
 
-        response.append(
-                "\nYou can ask me to suggest an outfit for " +
-                        "university, casual wear, office, or a party."
-        );
+        } finally {
 
-        return response.toString();
-    }
-
-    private boolean containsAny(
-            String text,
-            String... keywords) {
-
-        for (String keyword : keywords) {
-
-            if (text.contains(keyword)) {
-                return true;
+            if (connection != null) {
+                connection.disconnect();
             }
         }
-
-        return false;
     }
 
     private void addUserMessage(String message) {
@@ -404,19 +415,16 @@ public class AssistantFragment extends Fragment {
 
         textView.setText(message);
 
-        // Readable typography
         textView.setTextSize(14);
         textView.setLineSpacing(4f, 1.08f);
         textView.setIncludeFontPadding(true);
 
-        // Message text colors
         textView.setTextColor(
                 android.graphics.Color.parseColor(
                         isUser ? "#FFFFFF" : "#3F3028"
                 )
         );
 
-        // Comfortable card spacing
         textView.setPadding(
                 18,
                 15,
@@ -424,7 +432,6 @@ public class AssistantFragment extends Fragment {
                 15
         );
 
-        // Different backgrounds for user and assistant
         textView.setBackgroundResource(
                 isUser
                         ? R.drawable.bg_assistant_user_message
@@ -446,14 +453,18 @@ public class AssistantFragment extends Fragment {
 
         if (isUser) {
 
-            params.gravity = android.view.Gravity.END;
+            params.gravity =
+                    android.view.Gravity.END;
 
         } else {
 
-            params.gravity = android.view.Gravity.START;
+            params.gravity =
+                    android.view.Gravity.START;
 
             params.width = (int) (
-                    getResources().getDisplayMetrics().widthPixels * 0.88f
+                    getResources()
+                            .getDisplayMetrics()
+                            .widthPixels * 0.88f
             );
         }
 
@@ -464,10 +475,30 @@ public class AssistantFragment extends Fragment {
 
     private void scrollToBottom() {
 
+        if (chatScrollView == null) {
+            return;
+        }
+
         chatScrollView.post(() ->
                 chatScrollView.fullScroll(
                         View.FOCUS_DOWN
                 )
         );
+    }
+
+    @Override
+    public void onDestroyView() {
+
+        if (networkExecutor != null) {
+            networkExecutor.shutdownNow();
+            networkExecutor = null;
+        }
+
+        chatContainer = null;
+        chatScrollView = null;
+        messageInput = null;
+        sendButton = null;
+
+        super.onDestroyView();
     }
 }
