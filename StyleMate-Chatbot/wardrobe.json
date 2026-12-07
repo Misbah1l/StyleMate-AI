@@ -3,47 +3,413 @@
         {
             "name": "White Shirt",
             "category": "Tops",
-            "color": "White"
+            "color": "White",
+            "styles": [
+                "Casual",
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "University",
+                "Office",
+                "Casual",
+                "Interview"
+            ]
         },
         {
             "name": "Black T-Shirt",
             "category": "Tops",
-            "color": "Black"
+            "color": "Black",
+            "styles": [
+                "Casual",
+                "Minimalist"
+            ],
+            "occasions": [
+                "University",
+                "Casual",
+                "Shopping"
+            ]
         },
         {
             "name": "Blue Jeans",
             "category": "Bottoms",
-            "color": "Blue"
+            "color": "Blue",
+            "styles": [
+                "Casual"
+            ],
+            "occasions": [
+                "University",
+                "Casual",
+                "Shopping"
+            ]
         },
         {
             "name": "Beige Trousers",
             "category": "Bottoms",
-            "color": "Beige"
+            "color": "Beige",
+            "styles": [
+                "Casual",
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "University",
+                "Office",
+                "Casual",
+                "Interview"
+            ]
         },
         {
             "name": "Black Trousers",
             "category": "Bottoms",
-            "color": "Black"
+            "color": "Black",
+            "styles": [
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "Office",
+                "Interview",
+                "Formal"
+            ]
         },
         {
             "name": "White Sneakers",
             "category": "Shoes",
-            "color": "White"
+            "color": "White",
+            "styles": [
+                "Casual",
+                "Minimalist"
+            ],
+            "occasions": [
+                "University",
+                "Casual",
+                "Shopping"
+            ]
         },
         {
             "name": "Beige Blazer",
             "category": "Outerwear",
-            "color": "Beige"
+            "color": "Beige",
+            "styles": [
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "Office",
+                "Interview",
+                "Formal"
+            ]
         },
         {
             "name": "Black Handbag",
             "category": "Accessories",
-            "color": "Black"
+            "color": "Black",
+            "styles": [
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "Office",
+                "Formal",
+                "Casual"
+            ]
         },
         {
             "name": "Floral Midi Dress",
             "category": "Dresses",
-            "color": "Floral"
+            "color": "Floral",
+            "styles": [
+                "Elegant"
+            ],
+            "occasions": [
+                "Birthday",
+                "Party",
+                "Casual"
+            ]
+        },
+        {
+            "name": "Embroidered Wedding Maxi",
+            "category": "Dresses",
+            "color": "Champagne",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Baraat",
+                "Walima"
+            ]
+        },
+        {
+            "name": "Pastel Nikkah Dress",
+            "category": "Dresses",
+            "color": "Pastel Pink",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Nikkah",
+                "Wedding"
+            ]
+        },
+        {
+            "name": "Fancy Formal Gown",
+            "category": "Dresses",
+            "color": "Maroon",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Baraat",
+                "Party"
+            ]
+        },
+        {
+            "name": "Traditional Lehenga",
+            "category": "Dresses",
+            "color": "Red",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Baraat",
+                "Mehndi"
+            ]
+        },
+        {
+            "name": "Mehndi Sharara",
+            "category": "Dresses",
+            "color": "Yellow",
+            "styles": [
+                "Traditional",
+                "Elegant"
+            ],
+            "occasions": [
+                "Mehndi",
+                "Mayun"
+            ]
+        },
+        {
+            "name": "Festive Gharara",
+            "category": "Dresses",
+            "color": "Orange",
+            "styles": [
+                "Traditional",
+                "Elegant"
+            ],
+            "occasions": [
+                "Mehndi",
+                "Mayun",
+                "Wedding"
+            ]
+        },
+        {
+            "name": "Pastel Walima Maxi",
+            "category": "Dresses",
+            "color": "Lavender",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Walima",
+                "Wedding"
+            ]
+        },
+        {
+            "name": "Golden Heels",
+            "category": "Shoes",
+            "color": "Gold",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Nikkah",
+                "Baraat",
+                "Walima",
+                "Party",
+                "Engagement"
+            ]
+        },
+        {
+            "name": "Silver Heels",
+            "category": "Shoes",
+            "color": "Silver",
+            "styles": [
+                "Elegant"
+            ],
+            "occasions": [
+                "Wedding",
+                "Nikkah",
+                "Walima",
+                "Party",
+                "Birthday",
+                "Engagement"
+            ]
+        },
+        {
+            "name": "Fancy Embellished Sandals",
+            "category": "Shoes",
+            "color": "Gold",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Mehndi",
+                "Nikkah",
+                "Party"
+            ]
+        },
+        {
+            "name": "Traditional Khussa",
+            "category": "Shoes",
+            "color": "Gold",
+            "styles": [
+                "Traditional"
+            ],
+            "occasions": [
+                "Mehndi",
+                "Mayun",
+                "Wedding"
+            ]
+        },
+        {
+            "name": "Comfortable Flats",
+            "category": "Shoes",
+            "color": "Beige",
+            "styles": [
+                "Casual",
+                "Minimalist"
+            ],
+            "occasions": [
+                "University",
+                "Casual",
+                "Shopping",
+                "Office"
+            ]
+        },
+        {
+            "name": "Golden Embellished Clutch",
+            "category": "Accessories",
+            "color": "Gold",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Baraat",
+                "Walima",
+                "Party",
+                "Engagement"
+            ]
+        },
+        {
+            "name": "Pearl Nikkah Clutch",
+            "category": "Accessories",
+            "color": "White",
+            "styles": [
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "Nikkah",
+                "Wedding"
+            ]
+        },
+        {
+            "name": "Colorful Mehndi Potli",
+            "category": "Accessories",
+            "color": "Yellow",
+            "styles": [
+                "Traditional"
+            ],
+            "occasions": [
+                "Mehndi",
+                "Mayun"
+            ]
+        },
+        {
+            "name": "Silver Party Clutch",
+            "category": "Accessories",
+            "color": "Silver",
+            "styles": [
+                "Elegant"
+            ],
+            "occasions": [
+                "Birthday",
+                "Party",
+                "Wedding",
+                "Engagement"
+            ]
+        },
+        {
+            "name": "Crossbody Bag",
+            "category": "Accessories",
+            "color": "Brown",
+            "styles": [
+                "Casual",
+                "Minimalist"
+            ],
+            "occasions": [
+                "University",
+                "Casual",
+                "Shopping"
+            ]
+        },
+        {
+            "name": "Statement Earrings",
+            "category": "Accessories",
+            "color": "Gold",
+            "styles": [
+                "Elegant",
+                "Traditional"
+            ],
+            "occasions": [
+                "Wedding",
+                "Baraat",
+                "Mehndi",
+                "Party",
+                "Engagement"
+            ]
+        },
+        {
+            "name": "Pearl Jewellery",
+            "category": "Accessories",
+            "color": "White",
+            "styles": [
+                "Elegant",
+                "Minimalist"
+            ],
+            "occasions": [
+                "Nikkah",
+                "Walima",
+                "Wedding",
+                "Engagement"
+            ]
+        },
+        {
+            "name": "Pastel Engagement Dress",
+            "category": "Dresses",
+            "color": "Powder Blue",
+            "styles": [
+                "Elegant",
+                "Formal"
+            ],
+            "occasions": [
+                "Engagement"
+            ]
         }
     ]
 }

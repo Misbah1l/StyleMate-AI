@@ -1,0 +1,20 @@
+{
+    "preferred_colors": [
+        "Black",
+        "White",
+        "Beige",
+        "Blue"
+    ],
+    "preferred_styles": [
+        "Casual",
+        "Elegant",
+        "Minimalist"
+    ],
+    "preferred_categories": [
+        "Tops",
+        "Dresses",
+        "Bottoms"
+    ],
+    "avoided_colors": [],
+    "style_description": "Prefers elegant, comfortable and coordinated outfits."
+}
