@@ -317,11 +317,9 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void showMessage(String message) {
-
-        Toast.makeText(
-                this,
-                message,
-                Toast.LENGTH_LONG
-        ).show();
+        StyleMateMessage.show(
+                findViewById(android.R.id.content),
+                message
+        );
     }
 }

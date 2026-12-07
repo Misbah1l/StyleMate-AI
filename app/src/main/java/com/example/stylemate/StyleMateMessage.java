@@ -5,13 +5,14 @@ import android.graphics.drawable.GradientDrawable;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.util.TypedValue;
 
 import com.google.android.material.snackbar.Snackbar;
 
 public class StyleMateMessage {
 
-    private static final String DARK_BROWN = "#6B5143";
-    private static final String CREAM = "#F8F5F0";
+    private static final String DEEP_MOCHA = "#49352D";
+    private static final String TEXT_CREAM = "#F8F5F0";
 
     private StyleMateMessage() {
         // Prevent object creation
@@ -31,21 +32,20 @@ public class StyleMateMessage {
 
         View snackbarView = snackbar.getView();
 
-        // Custom rounded background
+        // Deep mocha background
         GradientDrawable background = new GradientDrawable();
 
-        background.setColor(Color.parseColor(DARK_BROWN));
+        background.setColor(Color.parseColor(DEEP_MOCHA));
 
-        background.setCornerRadius(
-                dp(anchor, 16)
-        );
+        background.setCornerRadius(dp(anchor, 18));
+
+        // Remove Material theme tint
+        snackbarView.setBackgroundTintList(null);
 
         snackbarView.setBackground(background);
 
         // Soft elevation
-        snackbarView.setElevation(
-                dp(anchor, 8)
-        );
+        snackbarView.setElevation(dp(anchor, 8));
 
         // Add margins
         ViewGroup.LayoutParams params =
@@ -56,13 +56,14 @@ public class StyleMateMessage {
             ViewGroup.MarginLayoutParams marginParams =
                     (ViewGroup.MarginLayoutParams) params;
 
-            int margin = dp(anchor, 16);
+            int horizontalMargin = dp(anchor, 16);
+            int bottomMargin = dp(anchor, 16);
 
             marginParams.setMargins(
-                    margin,
-                    margin,
-                    margin,
-                    dp(anchor, 12)
+                    horizontalMargin,
+                    dp(anchor, 8),
+                    horizontalMargin,
+                    bottomMargin
             );
 
             snackbarView.setLayoutParams(marginParams);
@@ -76,12 +77,20 @@ public class StyleMateMessage {
         if (messageView != null) {
 
             messageView.setTextColor(
-                    Color.parseColor(CREAM)
+                    Color.parseColor(TEXT_CREAM)
             );
 
-            messageView.setTextSize(14);
+            messageView.setTextSize(
+                    TypedValue.COMPLEX_UNIT_SP,
+                    16
+            );
 
-            messageView.setMaxLines(3);
+            messageView.setMaxLines(4);
+
+            messageView.setLineSpacing(
+                    dp(anchor, 2),
+                    1.0f
+            );
         }
 
         snackbar.show();

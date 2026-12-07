@@ -4,7 +4,6 @@ import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -19,11 +18,8 @@ import java.util.Locale;
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private TextInputLayout tilEmail;
-
     private TextInputEditText etEmail;
-
     private MaterialButton btnResetPassword;
-
     private TextView tvBackToLogin;
 
     private FirebaseAuth firebaseAuth;
@@ -47,11 +43,8 @@ public class ForgotPasswordActivity extends AppCompatActivity {
     private void initializeViews() {
 
         tilEmail = findViewById(R.id.til_reset_email);
-
         etEmail = findViewById(R.id.et_reset_email);
-
         btnResetPassword = findViewById(R.id.btn_reset_password);
-
         tvBackToLogin = findViewById(R.id.tv_back_to_login);
     }
 
@@ -106,21 +99,19 @@ public class ForgotPasswordActivity extends AppCompatActivity {
 
                     if (task.isSuccessful()) {
 
-                        Toast.makeText(
-                                this,
-                                "If an account exists for this email, a reset link will be sent.",
-                                Toast.LENGTH_LONG
-                        ).show();
+                        StyleMateMessage.show(
+                                findViewById(android.R.id.content),
+                                "If an account exists for this email, a reset link will be sent."
+                        );
 
                         finish();
 
                     } else {
 
-                        Toast.makeText(
-                                this,
-                                "Unable to process your request. Please try again.",
-                                Toast.LENGTH_LONG
-                        ).show();
+                        StyleMateMessage.show(
+                                findViewById(android.R.id.content),
+                                "Unable to process your request. Please try again."
+                        );
                     }
                 });
     }
