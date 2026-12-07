@@ -1,187 +1,268 @@
 <div align="center">
 
-<h1>✦ StyleMate-AI</h1>
+# ✦ STYLEMATE AI
 
-<h3>Your Style. Your Story. Your Smart Wardrobe.</h3>
+### Your Style. Your Story. Your Smart Wardrobe.
+
+**An AI-Powered Fashion Styling & Digital Wardrobe Management Application**
+
+<br/>
+
+<img src="https://img.shields.io/badge/Platform-Android-6B5143?style=for-the-badge&logo=android&logoColor=white" />
+<img src="https://img.shields.io/badge/Language-Java-E9DFD2?style=for-the-badge&logo=openjdk&logoColor=24211F" />
+<img src="https://img.shields.io/badge/UI-XML-A58B78?style=for-the-badge" />
+<img src="https://img.shields.io/badge/AI-Custom%20AI-49352D?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Backend-Python-24211F?style=for-the-badge&logo=python&logoColor=white" />
+<img src="https://img.shields.io/badge/Database-Firebase-E9DFD2?style=for-the-badge&logo=firebase&logoColor=24211F" />
+
+<br/><br/>
+
+**Discover your style. Organize your wardrobe. Dress smarter.**
 
 </div>
 
-<p align="center">
-  <strong>An AI-Powered Fashion Styling & Digital Wardrobe Platform</strong>
-</p>
+---
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android-6B5143?style=for-the-badge&logo=android&logoColor=white" />
-  <img src="https://img.shields.io/badge/Language-Java-E9DFD2?style=for-the-badge&logo=openjdk&logoColor=black" />
-  <img src="https://img.shields.io/badge/UI-XML-A58B78?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/AI-Powered-24211F?style=for-the-badge" />
-</p>
+## ◈ About the Project
+
+**StyleMate AI** is a fashion-focused Android application that brings digital wardrobe management, intelligent clothing recognition, and personalized fashion assistance together in one platform.
+
+Designed to make everyday fashion decisions more organized and convenient, StyleMate allows users to manage their clothing collections, explore fashion inspiration, plan outfits, and interact with a wardrobe-aware fashion assistant.
+
+The project combines Android application development, Firebase services, Python-based backend functionality, and custom deep learning research to create a connected digital fashion experience.
+
+> *One wardrobe. Endless possibilities. A smarter way to style.*
 
 ---
 
-## ◈ Overview
+## ✨ Key Features
 
-**StyleMate-AI** is a modern Android fashion application designed to make everyday styling smarter, easier, and more personalized.
+### 01. Digital Wardrobe
 
-It brings together digital wardrobe management, intelligent clothing recognition, and AI-powered fashion assistance in one platform.
+A personalized space to organize and manage clothing collections.
 
-From organizing clothing collections to discovering outfit combinations, StyleMate aims to create a personalized digital fashion experience where technology meets personal style.
+- Add clothing items to a digital wardrobe.
+- Store clothing information and images.
+- Edit existing wardrobe entries.
+- Delete unwanted clothing items.
+- Browse clothing through organized categories.
+- Search and filter wardrobe collections.
+- Maintain a personalized digital clothing library.
 
-> **One wardrobe. Endless possibilities. Smarter fashion choices.**
+### 02. AI Clothing Recognition
+
+A custom clothing image classification system developed using deep learning.
+
+- Custom CNN architecture developed from scratch.
+- Clothing image classification across multiple categories.
+- Dataset preparation and preprocessing.
+- Model training and validation using TensorFlow/Keras.
+- Planned TensorFlow Lite conversion for Android integration.
+- Prediction labels and confidence-based results.
+
+**Important:** The clothing classifier is based on a custom-trained model rather than a pretrained classification model.
+
+### 03. AI Fashion Assistant
+
+A Python-based conversational fashion assistant designed to provide wardrobe-aware styling support.
+
+- Conversational fashion assistance.
+- Personalized outfit suggestions.
+- Recommendations using saved wardrobe items.
+- Clothing and color-based outfit combinations.
+- Fashion guidance for different occasions.
+- Integration with the Android application through a backend API.
+
+The assistant is designed to work with the project's own response and wardrobe-processing logic rather than relying on an external generative AI API.
+
+### 04. Smart Outfit Planner
+
+A dedicated section for organizing outfit ideas.
+
+- Plan outfit combinations.
+- Organize looks for different occasions.
+- Use wardrobe items when creating outfit ideas.
+- Manage planned fashion combinations.
+
+### 05. Authentication & User Profiles
+
+A personalized account experience powered by Firebase.
+
+- User registration and login.
+- Firebase Authentication.
+- Password recovery.
+- Cloud Firestore user profiles.
+- Personal information management.
+- Style preference management.
+- Profile photo selection.
+
+### 06. Fashion Discovery & Exploration
+
+An interface for discovering clothing styles and fashion inspiration.
+
+- Curated fashion content.
+- Clothing category exploration.
+- Search functionality.
+- Visually organized fashion cards.
+- A clean, editorial-inspired interface.
 
 ---
 
-## ✨ Core Features
+## 🧠 Artificial Intelligence Architecture
 
-### 01 — Digital Wardrobe
-Organize and manage your personal clothing collection in one place.
+StyleMate AI includes two distinct intelligent components.
 
-- Add clothing items with images.
-- Organize items into categories.
-- Edit and delete wardrobe entries.
-- Search clothing by name or category.
-- Filter items by clothing category.
-- Maintain a personalized clothing collection.
+### A. Custom Clothing Classification
 
-### 02 — AI Clothing Recognition
-An intelligent image classification feature powered by a custom-trained deep learning model.
+| Component | Description |
+|:---|:---|
+| Framework | TensorFlow / Keras |
+| Model Type | Custom Convolutional Neural Network |
+| Training | From scratch |
+| Input Processing | Clothing image preprocessing |
+| Image Dimensions | 224 × 224 (dataset preparation) |
+| Classification | Multiple clothing categories |
+| Deployment Target | TensorFlow Lite |
 
-- Select clothing images.
-- Identify clothing categories using an AI model.
-- Display predicted clothing labels and confidence scores.
-- Integrate the trained model into Android using TensorFlow Lite.
+The classification model is being developed using a dedicated fashion image dataset. Its purpose is to recognize clothing categories from user-selected images.
 
-### 03 — AI Fashion Assistant
-A conversational fashion assistant powered by Google's Gemini API.
+### B. Wardrobe-Aware Fashion Assistant
 
-- Get personalized outfit suggestions.
-- Explore styling ideas for different occasions.
-- Ask fashion-related questions.
-- Receive intelligent fashion guidance.
+| Component | Description |
+|:---|:---|
+| Language | Python |
+| Architecture | Modular response and wardrobe engines |
+| Wardrobe Data | JSON |
+| Communication | Python backend API |
+| Functionality | Outfit suggestions and fashion conversations |
+| Integration | Android application |
 
-### 04 — Smart Outfit Planner
-A dedicated space for planning and organizing outfits.
+The assistant processes fashion-related requests and uses available wardrobe information to generate relevant outfit suggestions.
 
-- Plan looks for different occasions.
-- Combine clothing items from your wardrobe.
-- Organize outfit ideas.
-
-### 05 — Personalized User Experience
-A fashion-focused application experience with dedicated sections.
-
-- Home dashboard.
-- Fashion discovery and exploration.
-- Digital wardrobe.
-- Outfit planner.
-- User profile.
+**The two AI components have separate responsibilities:** the classifier identifies clothing, while the fashion assistant provides styling support.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Technology | Application |
+| Technology | Purpose |
 |:---|:---|
 | Java | Android application development |
-| XML | UI and layout design |
+| XML | Android UI and layouts |
 | Android Studio | Development environment |
 | Gradle (Groovy DSL) | Build automation |
-| Python | AI model development |
-| TensorFlow / Keras | Deep learning model training |
-| TensorFlow Lite | On-device AI inference |
-| Gemini API | AI fashion assistant |
+| Python | AI and backend development |
+| TensorFlow | Deep learning framework |
+| Keras | Custom CNN development |
+| TensorFlow Lite | Planned on-device model deployment |
 | Firebase Authentication | User authentication |
-| Cloud Firestore | Cloud database |
-| Firebase Storage | Image storage |
-| Firebase Cloud Functions | Secure backend integration |
+| Cloud Firestore | User profile and cloud data |
+| REST API | Android and Python backend communication |
+| JSON | Wardrobe and preference data management |
+| Git & GitHub | Version control and collaboration |
 
 ---
 
-## 🧠 AI Integration
+## 🎨 Design System
 
-StyleMate-AI is designed around two complementary AI components.
+StyleMate follows a premium fashion-editorial design direction inspired by elegant wardrobe aesthetics.
 
-**1. Custom Clothing Classification Model**
+### Color Palette
 
-A clothing image classification model will be trained using Python and TensorFlow/Keras. The trained model will be converted into TensorFlow Lite format and integrated into the Android application.
+| Color | Hex Code | Usage |
+|:---|:---|:---|
+| Cream | `#F8F5F0` | Primary background |
+| Warm Beige | `#E9DFD2` | Secondary surfaces |
+| Dark Brown | `#6B5143` | Primary accent |
+| Soft Brown | `#A58B78` | Supporting accents |
+| Deep Mocha | `#49352D` | Dark UI elements |
+| Text Black | `#24211F` | Primary typography |
 
-**2. Gemini-Powered Fashion Assistant**
+### Visual Identity
 
-Gemini API will provide conversational fashion assistance, outfit recommendations, and styling guidance through a secure backend.
+- Custom pentagon-inspired launcher icon.
+- Integrated hanger and letter-based logo concept.
+- Elegant serif-inspired headings.
+- Rounded cards and refined components.
+- Warm neutral color combinations.
+- Consistent spacing and visual hierarchy.
+- Fashion-focused layouts and imagery.
 
-Both AI components serve different purposes: one recognizes clothing items, while the other provides intelligent fashion advice.
-
----
-
-## 🎨 Design Philosophy
-
-StyleMate follows a clean, elegant, and fashion-inspired visual identity.
-
-| Design Element | Style |
-|:---|:---|
-| Primary Background | Soft Cream |
-| Secondary Color | Warm Beige |
-| Accent Color | Elegant Brown |
-| Typography | Modern & Editorial |
-| Interface | Minimal & Premium |
-
-The design focuses on visual consistency, intuitive navigation, and a comfortable user experience.
+The design aims to create a cohesive experience across authentication, wardrobe management, fashion discovery, and user profile screens.
 
 ---
 
 ## 📱 Application Navigation
 
-The application is organized around five primary sections:
+The application is structured around five primary sections.
 
-| Section | Purpose |
+| Section | Function |
 |:---|:---|
-| Home | Main dashboard and fashion highlights |
-| Explore | Discover fashion and clothing ideas |
+| Home | Dashboard and personalized highlights |
+| Explore | Discover fashion and clothing inspiration |
 | Wardrobe | Manage personal clothing collections |
 | Planner | Organize outfit combinations |
-| Profile | Personal account and preferences |
+| Profile | Manage account information and preferences |
 
 ---
 
-## 🏗️ Project Structure
+## 🏗️ Project Architecture
+
+The repository combines the Android application with the Python-based StyleMate chatbot and AI development resources.
 
 ```text
 StyleMate-AI/
 │
 ├── app/
-│   ├── src/
-│   │   ├── main/
-│   │   │   ├── java/
-│   │   │   │   └── com/example/stylemate/
-│   │   │   │       ├── MainActivity.java
-│   │   │   │       ├── HomeActivity.java
-│   │   │   │       ├── HomeFragment.java
-│   │   │   │       ├── ExploreFragment.java
-│   │   │   │       ├── WardrobeFragment.java
-│   │   │   │       ├── WardrobeAdapter.java
-│   │   │   │       └── ClothingItem.java
-│   │   │   │
-│   │   │   ├── res/
-│   │   │   │   ├── drawable/
-│   │   │   │   ├── layout/
-│   │   │   │   ├── menu/
-│   │   │   │   └── values/
-│   │   │   │
-│   │   │   └── AndroidManifest.xml
-│   │   │
-│   │   └── test/
-│   │
-│   ├── build.gradle
-│   │
+│   └── src/
+│       └── main/
+│           ├── java/
+│           │   └── com/example/stylemate/
+│           │       ├── MainActivity.java
+│           │       ├── HomeActivity.java
+│           │       ├── HomeFragment.java
+│           │       ├── ExploreFragment.java
+│           │       ├── WardrobeFragment.java
+│           │       ├── PlannerFragment.java
+│           │       ├── ProfileFragment.java
+│           │       ├── ClothingItem.java
+│           │       ├── WardrobeAdapter.java
+│           │       └── StyleMateMessage.java
+│           │
+│           ├── res/
+│           │   ├── drawable/
+│           │   ├── layout/
+│           │   ├── mipmap/
+│           │   ├── menu/
+│           │   └── values/
+│           │
+│           └── AndroidManifest.xml
+│
+├── StyleMate-Chatbot/
+│   ├── api_server.py
+│   ├── scripts/
+│   │   ├── response_engine.py
+│   │   └── wardrobe_engine.py
+│   ├── model/
+│   │   └── stylemate_nlp_model.pkl
+│   ├── dataset/
+│   │   └── fashion_training_data.csv
+│   ├── wardrobe.json
+│   └── user_preferences.json
+│
+├── docs/
+│   └── StyleMate_Project_Proposal.pdf
+│
 ├── gradle/
 ├── build.gradle
-├── gradle.properties
 ├── settings.gradle
+├── gradle.properties
 ├── gradlew
 ├── gradlew.bat
 └── README.md
 ```
 
-*Additional AI model and backend directories will be introduced as those components are developed.*
+*The structure above highlights the main application and chatbot components. Additional resources, model files, and configuration files are maintained in their respective project directories.*
 
 ---
 
@@ -189,89 +270,122 @@ StyleMate-AI/
 
 ### Prerequisites
 
-- Android Studio
-- Java Development Kit (JDK)
-- Android SDK
-- Android device or emulator
+Before running the Android application, make sure you have:
 
-### Installation
+- Android Studio.
+- Compatible Java Development Kit (JDK).
+- Android SDK.
+- Git.
+- An Android device or emulator.
+- Firebase project configuration.
 
-**1. Clone the repository**
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Misbah1l/StyleMate-AI.git
 ```
 
-**2. Open the project**
+### 2. Open in Android Studio
 
-Open Android Studio and select the cloned `StyleMate-AI` directory.
+Open Android Studio and select the cloned `StyleMate-AI` project directory.
 
-**3. Sync Gradle**
+### 3. Configure Firebase
 
-Allow Android Studio to download and configure the required dependencies.
+Add your own Firebase Android configuration file:
 
-**4. Run the application**
+```text
+app/google-services.json
+```
 
-Connect an Android device or launch an emulator and click the Run button.
+Ensure Firebase Authentication and Cloud Firestore are configured for your Firebase project.
+
+**Note:** Firebase configuration files and private credentials should not be committed to public repositories.
+
+### 4. Sync Gradle
+
+Allow Android Studio to synchronize Gradle and download the required dependencies.
+
+### 5. Run the Android Application
+
+Connect an Android device with USB debugging enabled or launch an emulator.
+
+Select the application configuration and click **Run**.
+
+---
+
+## 🔌 Python Chatbot Backend
+
+The chatbot backend is maintained inside:
+
+```text
+StyleMate-Chatbot/
+```
+
+Its main API entry point is:
+
+```text
+api_server.py
+```
+
+The backend contains separate modules for conversational responses and wardrobe-related processing.
+
+For local Android testing, the backend must be running and the Android application must be configured to communicate with the computer's reachable local network address.
+
+**Important:** An Android emulator or physical device cannot automatically access the computer's `localhost` through the same address. Use the appropriate host or LAN address for your testing environment.
 
 ---
 
-## 🗺️ Development Roadmap
-
-| Feature | Development Status |
-|:---|:---|
-| Project Setup & Configuration | Completed |
-| Premium UI Theme & Splash Screen | Completed |
-| Home Screen & Navigation | Completed |
-| Digital Wardrobe | Implemented |
-| Wardrobe CRUD Operations | Implemented |
-| Wardrobe Search & Filtering | Implemented |
-| Firebase Authentication | Planned |
-| Cloud Database Integration | Planned |
-| Custom AI Model Training | Planned |
-| TensorFlow Lite Integration | Planned |
-| Gemini Fashion Assistant | Planned |
-| Outfit Planner | In Development |
-| Final Testing & Optimization | Planned |
-
-*The roadmap will be updated as development progresses.*
-
----
 
 ## 🔐 Security & Privacy
 
-Security is an important part of the development process.
+Security and responsible data handling are important parts of StyleMate's architecture.
 
-- API credentials will be handled through a secure backend.
-- Authentication will use Firebase Authentication.
-- Database and storage access will be protected through appropriate security rules.
-- Private configuration files and credentials will not be committed to the repository.
+- Firebase Authentication is used for account management.
+- Firestore access is protected through authentication-based security rules.
+- Private credentials and configuration files should remain outside version control.
+- Backend communication should use appropriate network security.
+- User-specific information should only be accessible to authorized accounts.
 
 ---
 
 ## 🎯 Project Vision
 
-The vision behind StyleMate-AI is to transform traditional wardrobe management into an intelligent fashion experience.
+StyleMate AI aims to make fashion organization more intelligent, accessible, and personalized.
 
-By combining computer vision, conversational AI, and personalized digital organization, the application aims to help users make smarter use of their existing wardrobes and explore new styling possibilities.
+By combining a digital wardrobe, custom clothing recognition, and wardrobe-aware fashion assistance, the project explores how artificial intelligence can support everyday fashion decisions.
+
+The long-term vision is to create a unified platform where users can understand their wardrobe, discover styling possibilities, and organize their personal fashion choices in one place.
 
 ---
 
 ## 👩‍💻 Developer
 
-**Misbah Saeed**
+<div align="center">
 
-BS Computer Science  
+### Misbah Saeed
+
+**BS Computer Science**
+
 Mobile Application Development Project
+
+<br/>
+
+[![GitHub](https://img.shields.io/badge/GitHub-Misbah1l-24211F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Misbah1l)
+
+</div>
 
 ---
 
-<p align="center">
-  <strong>STYLEMATE-AI</strong>
-  <br/>
-  <em>Discover your style. Organize your wardrobe. Dress smarter.</em>
-</p>
+<div align="center">
 
-<p align="center">
-  ✦ Made with creativity and code.
-</p>
+# ✦ STYLEMATE AI
+
+### Discover Your Style. Organize Your Wardrobe. Dress Smarter.
+
+*Where fashion meets intelligent technology.*
+
+<br/>
+
+**Made with creativity, dedication, and code.**
+
+</div>
