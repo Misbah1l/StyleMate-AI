@@ -21,6 +21,9 @@ public class HomeFragment extends Fragment {
     private ImageView profilePhoto;
     private TextView avatarInitial;
 
+    private static final String PREF_NAME = "StyleMateExplore";
+    private static final String KEY_PENDING_CATEGORY = "pending_category";
+
     public HomeFragment() {
         // Required empty constructor
     }
@@ -91,6 +94,36 @@ public class HomeFragment extends Fragment {
         view.findViewById(R.id.scanner_card)
                 .setOnClickListener(v ->
                         openFeatureScreen("AI Clothing Scanner")
+                );
+
+        // VIEW ALL Categories
+        view.findViewById(R.id.tv_view_all_categories)
+                .setOnClickListener(v ->
+                        openExploreCategory("All")
+                );
+
+        // Clothing Category
+        view.findViewById(R.id.category_clothing)
+                .setOnClickListener(v ->
+                        openExploreCategory("All")
+                );
+
+        // Shoes Category
+        view.findViewById(R.id.category_shoes)
+                .setOnClickListener(v ->
+                        openExploreCategory("Shoes")
+                );
+
+        // Accessories Category
+        view.findViewById(R.id.category_accessories)
+                .setOnClickListener(v ->
+                        openExploreCategory("Accessories")
+                );
+
+        // Outfits Category
+        view.findViewById(R.id.category_outfits)
+                .setOnClickListener(v ->
+                        openExploreCategory("All")
                 );
 
         loadHomeProfile();
@@ -165,6 +198,23 @@ public class HomeFragment extends Fragment {
             profilePhoto.setVisibility(View.GONE);
             avatarInitial.setVisibility(View.VISIBLE);
         }
+    }
+
+    private void openExploreCategory(String category) {
+
+        // Save selected category for ExploreFragment
+        SharedPreferences preferences =
+                requireContext().getSharedPreferences(
+                        PREF_NAME,
+                        Context.MODE_PRIVATE
+                );
+
+        preferences.edit()
+                .putString(KEY_PENDING_CATEGORY, category)
+                .apply();
+
+        // Open Explore tab
+        openNavigationTab(R.id.nav_explore);
     }
 
     private void openNavigationTab(int menuItemId) {

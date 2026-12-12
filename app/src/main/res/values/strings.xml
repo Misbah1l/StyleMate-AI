@@ -1,3 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- App -->
     <string name="app_name">StyleMate</string>
+
+    <!-- Home Header -->
+    <string name="home_tagline">YOUR PERSONAL FASHION SPACE</string>
+    <string name="home_brand_subtitle">STYLE IS A WAY TO EXPRESS YOURSELF</string>
+    <string name="open_my_profile">Open My Profile</string>
+    <string name="profile_photo">Profile photo</string>
+    <string name="avatar_initial_default">M</string>
+    <string name="my_profile">MY PROFILE  ›</string>
+
+    <!-- Introduction -->
+    <string name="home_discover_title">Discover Your&#10;Style.</string>
+    <string name="home_discover_subtitle">A little inspiration for your everyday look.</string>
+
+    <!-- AI Stylist -->
+    <string name="home_ai_label">✦  STYLEMATE INTELLIGENCE</string>
+    <string name="home_ai_title">Meet Your AI&#10;Fashion Stylist</string>
+    <string name="home_ai_description">Personalized inspiration, thoughtfully made for your style.</string>
+    <string name="home_ai_action">EXPLORE AI STYLING     →</string>
+
+    <!-- Categories -->
+    <string name="home_categories_title">Explore Categories</string>
+    <string name="home_view_all">VIEW ALL  →</string>
+    <string name="view_all_categories">View all fashion categories</string>
+
+    <string name="category_clothing">01&#10;Clothing</string>
+    <string name="category_shoes">02&#10;Shoes</string>
+    <string name="category_accessories">03&#10;Accessories</string>
+    <string name="category_outfits">04&#10;Outfits</string>
+
+    <!-- Style Toolkit -->
+    <string name="home_toolkit_title">Your Style Toolkit</string>
+    <string name="home_toolkit_subtitle">Everything you need, in one place.</string>
+
+    <!-- Wardrobe -->
+    <string name="home_wardrobe_title">MY DIGITAL WARDROBE</string>
+    <string name="home_wardrobe_description">Organize your fashion collection</string>
+
+    <!-- AI Scanner -->
+    <string name="home_scanner_title">AI OUTFIT SCANNER</string>
+    <string name="home_scanner_description">Recognize your clothing items</string>
+
+    <!-- Planner -->
+    <string name="home_planner_title">OUTFIT PLANNER</string>
+    <string name="home_planner_description">Plan looks for every occasion</string>
+
+    <!-- Footer -->
+    <string name="arrow_right">→</string>
+    <string name="home_footer">FASHION   •   AI   •   YOUR WARDROBE</string>
+
 </resources>

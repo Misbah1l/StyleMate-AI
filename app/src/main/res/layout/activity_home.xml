@@ -13,17 +13,16 @@
         android:orientation="vertical"
         android:paddingStart="22dp"
         android:paddingEnd="22dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="24dp">
+        android:paddingTop="16dp"
+        android:paddingBottom="28dp">
 
-        <!-- Header -->
+        <!-- HEADER -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="top"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <!-- App Branding -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -35,43 +34,39 @@
                     android:layout_height="wrap_content"
                     android:text="YOUR PERSONAL FASHION SPACE"
                     android:textColor="@color/soft_brown"
-                    android:textSize="10sp"
-                    android:letterSpacing="0.12" />
+                    android:textSize="9sp"
+                    android:letterSpacing="0.14" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="5dp"
                     android:text="StyleMate"
                     android:textColor="@color/text_black"
-                    android:textSize="32sp"
+                    android:textSize="33sp"
                     android:textStyle="bold"
                     android:fontFamily="serif" />
 
             </LinearLayout>
 
-            <!-- Minimal Premium Profile Section -->
+            <!-- PROFILE -->
             <LinearLayout
                 android:id="@+id/home_profile_button"
                 android:layout_width="76dp"
                 android:layout_height="wrap_content"
-                android:layout_gravity="top"
                 android:gravity="center"
                 android:orientation="vertical"
-                android:paddingTop="1dp"
                 android:clickable="true"
                 android:focusable="true"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Open My Profile">
 
-                <!-- Outer Circular Border -->
                 <FrameLayout
-                    android:layout_width="62dp"
-                    android:layout_height="62dp"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
                     android:padding="3dp"
                     android:background="@drawable/bg_home_profile_avatar">
 
-                    <!-- Inner Circular Avatar -->
                     <FrameLayout
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -98,32 +93,29 @@
                             android:fontFamily="serif" />
 
                     </FrameLayout>
-
                 </FrameLayout>
 
-                <!-- Profile Label -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="7dp"
+                    android:layout_marginTop="6dp"
                     android:text="MY PROFILE  ›"
                     android:textColor="@color/dark_brown"
                     android:textSize="9sp"
                     android:textStyle="bold"
-                    android:letterSpacing="0.08" />
+                    android:letterSpacing="0.06" />
 
             </LinearLayout>
-
         </LinearLayout>
 
-        <!-- Greeting -->
+        <!-- GREETING -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="32dp"
             android:text="Discover Your Style."
             android:textColor="@color/text_black"
-            android:textSize="27sp"
+            android:textSize="28sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
 
@@ -133,19 +125,19 @@
             android:layout_marginTop="7dp"
             android:text="A little inspiration for your everyday look."
             android:textColor="@color/soft_brown"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
 
-        <!-- AI Stylist Feature Card -->
+        <!-- AI STYLIST CARD -->
         <LinearLayout
             android:id="@+id/ai_stylist_card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="240dp"
-            android:layout_marginTop="26dp"
-            android:background="@color/dark_brown"
+            android:minHeight="225dp"
+            android:layout_marginTop="25dp"
+            android:background="@drawable/bg_home_ai_premium"
             android:orientation="vertical"
             android:gravity="center_vertical"
-            android:padding="22dp"
+            android:padding="23dp"
             android:clickable="true"
             android:focusable="true">
 
@@ -154,16 +146,16 @@
                 android:layout_height="wrap_content"
                 android:text="STYLEMATE INTELLIGENCE"
                 android:textColor="#E9DFD2"
-                android:textSize="10sp"
-                android:letterSpacing="0.16" />
+                android:textSize="9sp"
+                android:letterSpacing="0.17" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="13dp"
+                android:layout_marginTop="15dp"
                 android:text="Meet Your AI\nFashion Stylist"
                 android:textColor="@color/white"
-                android:textSize="27sp"
+                android:textSize="29sp"
                 android:textStyle="bold"
                 android:fontFamily="serif"
                 android:lineSpacingExtra="2dp" />
@@ -174,22 +166,47 @@
                 android:layout_marginTop="10dp"
                 android:text="Personalized inspiration, made for your style."
                 android:textColor="#F0E6DC"
-                android:textSize="13sp"
-                android:lineSpacingExtra="3dp" />
+                android:textSize="12sp" />
 
-            <TextView
+            <!-- AI STYLING ACTION -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="EXPLORE AI STYLING   →"
-                android:textColor="#E9DFD2"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.08" />
+                android:layout_marginTop="17dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="EXPLORE AI STYLING"
+                    android:textColor="#F0E6DC"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.08" />
+
+                <!-- CENTERED ARROW CIRCLE -->
+                <FrameLayout
+                    android:layout_width="34dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="12dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="@drawable/bg_home_ai_arrow">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_arrow_right"
+                        android:contentDescription="Explore AI styling" />
+
+                </FrameLayout>
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <!-- Categories Heading -->
+        <!-- CATEGORIES HEADING -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -208,21 +225,28 @@
                 android:fontFamily="serif" />
 
             <TextView
+                android:id="@+id/tv_view_all_categories"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="VIEW ALL"
+                android:padding="8dp"
+                android:text="VIEW ALL  →"
                 android:textColor="@color/dark_brown"
                 android:textSize="10sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:letterSpacing="0.06"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground" />
 
         </LinearLayout>
 
-        <!-- Category Cards -->
+        <!-- CATEGORY CARDS -->
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:scrollbars="none">
+            android:layout_marginTop="15dp"
+            android:scrollbars="none"
+            android:clipToPadding="false">
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -230,73 +254,84 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="105dp"
-                    android:layout_height="76dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@color/beige"
+                    android:id="@+id/category_clothing"
+                    android:layout_width="112dp"
+                    android:layout_height="82dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="@drawable/bg_home_category"
                     android:gravity="center"
                     android:text="01\nClothing"
                     android:textColor="@color/text_black"
                     android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
 
                 <TextView
-                    android:layout_width="105dp"
-                    android:layout_height="76dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@color/white"
+                    android:id="@+id/category_shoes"
+                    android:layout_width="112dp"
+                    android:layout_height="82dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="@drawable/bg_home_category"
                     android:gravity="center"
                     android:text="02\nShoes"
                     android:textColor="@color/text_black"
                     android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
 
                 <TextView
-                    android:layout_width="105dp"
-                    android:layout_height="76dp"
-                    android:layout_marginEnd="10dp"
-                    android:background="@color/white"
+                    android:id="@+id/category_accessories"
+                    android:layout_width="112dp"
+                    android:layout_height="82dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="@drawable/bg_home_category"
                     android:gravity="center"
                     android:text="03\nAccessories"
                     android:textColor="@color/text_black"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
 
                 <TextView
-                    android:layout_width="105dp"
-                    android:layout_height="76dp"
-                    android:background="@color/white"
+                    android:id="@+id/category_outfits"
+                    android:layout_width="112dp"
+                    android:layout_height="82dp"
+                    android:background="@drawable/bg_home_category"
                     android:gravity="center"
                     android:text="04\nOutfits"
                     android:textColor="@color/text_black"
                     android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    android:clickable="true"
+                    android:focusable="true" />
 
             </LinearLayout>
-
         </HorizontalScrollView>
 
-        <!-- Features Heading -->
+        <!-- TOOLKIT HEADING -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
+            android:layout_marginTop="34dp"
             android:text="Your Style Toolkit"
             android:textColor="@color/text_black"
             android:textSize="21sp"
             android:textStyle="bold"
             android:fontFamily="serif" />
 
-        <!-- Wardrobe Card -->
+        <!-- WARDROBE CARD -->
         <LinearLayout
             android:id="@+id/wardrobe_card"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
+            android:layout_height="105dp"
             android:layout_marginTop="16dp"
-            android:background="@color/beige"
+            android:background="@drawable/bg_home_card_sand"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp"
+            android:padding="19dp"
             android:clickable="true"
             android:focusable="true">
 
@@ -311,13 +346,14 @@
                     android:layout_height="wrap_content"
                     android:text="MY DIGITAL WARDROBE"
                     android:textColor="@color/text_black"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.03" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="7dp"
                     android:text="Organize your fashion collection"
                     android:textColor="@color/dark_brown"
                     android:textSize="12sp" />
@@ -327,23 +363,22 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:text="→"
                 android:textColor="@color/dark_brown"
-                android:textSize="25sp" />
+                android:textSize="27sp" />
 
         </LinearLayout>
 
-        <!-- AI Scanner Card -->
+        <!-- SCANNER CARD -->
         <LinearLayout
             android:id="@+id/scanner_card"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/white"
+            android:layout_height="105dp"
+            android:layout_marginTop="13dp"
+            android:background="@drawable/bg_home_card_ivory"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp"
+            android:padding="19dp"
             android:clickable="true"
             android:focusable="true">
 
@@ -358,13 +393,14 @@
                     android:layout_height="wrap_content"
                     android:text="AI OUTFIT SCANNER"
                     android:textColor="@color/text_black"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.03" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="7dp"
                     android:text="Recognize your clothing items"
                     android:textColor="@color/dark_brown"
                     android:textSize="12sp" />
@@ -374,23 +410,22 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:text="→"
                 android:textColor="@color/dark_brown"
-                android:textSize="25sp" />
+                android:textSize="27sp" />
 
         </LinearLayout>
 
-        <!-- Planner Card -->
+        <!-- PLANNER CARD -->
         <LinearLayout
             android:id="@+id/planner_card"
             android:layout_width="match_parent"
-            android:layout_height="100dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/white"
+            android:layout_height="105dp"
+            android:layout_marginTop="13dp"
+            android:background="@drawable/bg_home_card_ivory"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:padding="16dp"
+            android:padding="19dp"
             android:clickable="true"
             android:focusable="true">
 
@@ -405,13 +440,14 @@
                     android:layout_height="wrap_content"
                     android:text="OUTFIT PLANNER"
                     android:textColor="@color/text_black"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.03" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="7dp"
                     android:text="Plan looks for every occasion"
                     android:textColor="@color/dark_brown"
                     android:textSize="12sp" />
@@ -421,24 +457,23 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
                 android:text="→"
                 android:textColor="@color/dark_brown"
-                android:textSize="25sp" />
+                android:textSize="27sp" />
 
         </LinearLayout>
 
-        <!-- Footer -->
+        <!-- FOOTER -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="32dp"
             android:layout_marginBottom="12dp"
             android:text="FASHION  •  AI  •  YOUR WARDROBE"
             android:textColor="@color/soft_brown"
-            android:textSize="10sp"
-            android:letterSpacing="0.12" />
+            android:textSize="9sp"
+            android:letterSpacing="0.13" />
 
     </LinearLayout>
 

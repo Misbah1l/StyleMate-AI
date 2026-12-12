@@ -1,5 +1,7 @@
 package com.example.stylemate;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -41,6 +43,9 @@ public class ExploreFragment extends Fragment {
             "Dresses", "Shoes", "Accessories"
     };
 
+    private static final String PREF_NAME = "StyleMateExplore";
+    private static final String KEY_PENDING_CATEGORY = "pending_category";
+
     @Nullable
     @Override
     public View onCreateView(
@@ -80,16 +85,56 @@ public class ExploreFragment extends Fragment {
         setupCategoryButtons(view);
         setupSearch();
 
+        applyPendingCategory();
+        updateCategoryAppearance();
         applyFilters();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (isAdded() && adapter != null) {
+            applyPendingCategory();
+            updateCategoryAppearance();
+            applyFilters();
+        }
+    }
+
+    private void applyPendingCategory() {
+
+        SharedPreferences preferences =
+                requireContext().getSharedPreferences(
+                        PREF_NAME,
+                        Context.MODE_PRIVATE
+                );
+
+        String pendingCategory = preferences.getString(
+                KEY_PENDING_CATEGORY,
+                null
+        );
+
+        if (pendingCategory != null) {
+
+            for (String category : categories) {
+
+                if (category.equalsIgnoreCase(pendingCategory)) {
+                    selectedCategory = category;
+                    break;
+                }
+            }
+
+            preferences.edit()
+                    .remove(KEY_PENDING_CATEGORY)
+                    .apply();
+        }
     }
 
     private void loadFashionItems() {
 
         allItems.clear();
 
-        // =========================
         // TOPS
-        // =========================
 
         allItems.add(new ExploreAdapter.ExploreItem(
                 "White Blouse",
@@ -119,9 +164,7 @@ public class ExploreFragment extends Fragment {
                 R.drawable.explore_basic_top
         ));
 
-        // =========================
         // BOTTOMS
-        // =========================
 
         allItems.add(new ExploreAdapter.ExploreItem(
                 "Wide-Leg Trousers",
@@ -151,9 +194,7 @@ public class ExploreFragment extends Fragment {
                 R.drawable.explore_cargo_pants
         ));
 
-        // =========================
         // DRESSES
-        // =========================
 
         allItems.add(new ExploreAdapter.ExploreItem(
                 "Floral Midi Dress",
@@ -183,9 +224,7 @@ public class ExploreFragment extends Fragment {
                 R.drawable.explore_a_line_dress
         ));
 
-        // =========================
         // SHOES
-        // =========================
 
         allItems.add(new ExploreAdapter.ExploreItem(
                 "White Sneakers",
@@ -215,9 +254,7 @@ public class ExploreFragment extends Fragment {
                 R.drawable.explore_ankle_boots
         ));
 
-        // =========================
         // ACCESSORIES
-        // =========================
 
         allItems.add(new ExploreAdapter.ExploreItem(
                 "Tote Bag",
@@ -340,7 +377,7 @@ public class ExploreFragment extends Fragment {
 
     private void applyFilters() {
 
-        if (adapter == null) {
+        if (adapter == null || searchInput == null) {
             return;
         }
 

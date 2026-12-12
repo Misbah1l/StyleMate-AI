@@ -6,85 +6,174 @@
     android:layout_height="match_parent"
     android:background="@color/cream">
 
-    <!-- Decorative Top Line -->
-    <View
-        android:id="@+id/top_line"
-        android:layout_width="55dp"
-        android:layout_height="2dp"
-        android:background="@color/soft_brown"
-        android:layout_marginTop="65dp"
+    <!-- Top Editorial Label -->
+    <TextView
+        android:id="@+id/tv_splash_eyebrow"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="THE ART OF PERSONAL STYLE"
+        android:textColor="@color/soft_brown"
+        android:textSize="9sp"
+        android:fontFamily="sans-serif"
+        android:letterSpacing="0.18"
+        android:textStyle="bold"
+        android:layout_marginTop="46dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Fashion Logo with Brown Circle -->
-    <ImageView
-        android:id="@+id/logo"
-        android:layout_width="150dp"
-        android:layout_height="150dp"
-        android:src="@drawable/stylemate_logo"
-        android:background="@drawable/logo_circle_background"
-        android:padding="28dp"
-        android:scaleType="fitCenter"
-        android:contentDescription="StyleMate Fashion Logo"
-        android:layout_marginTop="35dp"
-        app:layout_constraintTop_toBottomOf="@id/top_line"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- App Name -->
-    <TextView
-        android:id="@+id/app_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="StyleMate"
-        android:textColor="@color/text_black"
-        android:textSize="36sp"
-        android:fontFamily="serif"
-        android:textStyle="bold"
-        android:letterSpacing="0.04"
-        android:layout_marginTop="18dp"
-        app:layout_constraintTop_toBottomOf="@id/logo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Tagline -->
-    <TextView
-        android:id="@+id/tagline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Your style, your story."
-        android:textColor="@color/dark_brown"
-        android:textSize="16sp"
-        android:fontFamily="serif"
-        android:layout_marginTop="12dp"
-        app:layout_constraintTop_toBottomOf="@id/app_name"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Decorative Divider -->
+    <!-- Top Divider -->
     <View
-        android:layout_width="85dp"
+        android:id="@+id/top_line"
+        android:layout_width="35dp"
         android:layout_height="1dp"
-        android:background="@color/beige"
-        android:layout_marginTop="28dp"
-        app:layout_constraintTop_toBottomOf="@id/tagline"
+        android:background="@color/soft_brown"
+        android:layout_marginTop="14dp"
+        app:layout_constraintTop_toBottomOf="@id/tv_splash_eyebrow"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Footer -->
-    <TextView
+    <!-- Main Content -->
+    <LinearLayout
+        android:id="@+id/splash_content"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        app:layout_constraintTop_toBottomOf="@id/top_line"
+        app:layout_constraintBottom_toTopOf="@id/footer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="A NEW WAY TO DRESS"
+            android:textColor="@color/dark_brown"
+            android:textSize="9sp"
+            android:letterSpacing="0.16"
+            android:layout_marginBottom="14dp"/>
+
+        <!-- Logo -->
+        <FrameLayout
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:background="@drawable/bg_splash_logo_halo">
+
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="112dp"
+                android:layout_height="112dp"
+                android:layout_gravity="center"
+                android:src="@drawable/stylemate_logo"
+                android:background="@drawable/logo_circle_background"
+                android:padding="20dp"
+                android:scaleType="fitCenter"
+                android:contentDescription="StyleMate Fashion Logo"/>
+
+        </FrameLayout>
+
+        <!-- App Name -->
+        <TextView
+            android:id="@+id/app_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="StyleMate"
+            android:textColor="@color/text_black"
+            android:textSize="38sp"
+            android:fontFamily="serif"
+            android:textStyle="bold"
+            android:letterSpacing="0.035"
+            android:layout_marginTop="17dp"/>
+
+        <!-- Decorative Divider -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="12dp">
+
+            <View
+                android:layout_width="32dp"
+                android:layout_height="1dp"
+                android:background="@color/beige"/>
+
+            <View
+                android:layout_width="5dp"
+                android:layout_height="5dp"
+                android:layout_marginStart="7dp"
+                android:layout_marginEnd="7dp"
+                android:background="@drawable/bg_splash_dot"/>
+
+            <View
+                android:layout_width="32dp"
+                android:layout_height="1dp"
+                android:background="@color/beige"/>
+
+        </LinearLayout>
+
+        <!-- Tagline -->
+        <TextView
+            android:id="@+id/tagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Your style, your story."
+            android:textColor="@color/dark_brown"
+            android:textSize="18sp"
+            android:fontFamily="serif"
+            android:layout_marginTop="14dp"/>
+
+        <!-- Supporting Text -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Discover a wardrobe that feels\nuniquely yours."
+            android:textColor="@color/soft_brown"
+            android:textSize="12sp"
+            android:fontFamily="sans-serif"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+
+    <!-- Bottom Footer -->
+    <LinearLayout
         android:id="@+id/footer"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="FASHION  •  AI  •  YOUR WARDROBE"
-        android:textColor="@color/soft_brown"
-        android:textSize="11sp"
-        android:letterSpacing="0.12"
-        android:fontFamily="sans-serif"
-        android:layout_marginBottom="38dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:paddingBottom="12dp"
+        android:paddingTop="10dp"
+        android:layout_marginBottom="20dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="F A S H I O N  •  A I  •  W A R D R O B E"
+            android:textColor="@color/soft_brown"
+            android:textSize="8sp"
+            android:fontFamily="sans-serif"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PERSONAL STYLE, REDEFINED"
+            android:textColor="@color/dark_brown"
+            android:textSize="8sp"
+            android:letterSpacing="0.14"
+            android:layout_marginTop="13dp"
+            android:translationY="-9dp"/>
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
