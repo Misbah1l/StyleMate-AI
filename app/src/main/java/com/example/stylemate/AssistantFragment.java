@@ -1,7 +1,8 @@
 package com.example.stylemate;
 
 import android.os.Bundle;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,31 +15,22 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import org.json.JSONObject;
-
-import java.io.BufferedReader;
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class AssistantFragment extends Fragment {
-
-    private static final String TAG = "StyleMateAPI";
-
-    private static final String API_URL =
-            "http://192.168.0.104:5000/chat";
 
     private LinearLayout chatContainer;
     private ScrollView chatScrollView;
     private EditText messageInput;
     private TextView sendButton;
 
-    private ExecutorService networkExecutor;
+    private ExecutorService backgroundExecutor;
+
+    private StyleMateResponseEngine responseEngine;
+
+    private final Handler mainHandler =
+            new Handler(Looper.getMainLooper());
 
     private boolean isRequestInProgress = false;
 
@@ -95,7 +87,7 @@ public class AssistantFragment extends Fragment {
                 R.id.suggestion_colors
         );
 
-        networkExecutor = Executors.newSingleThreadExecutor();
+        backgroundExecutor = Executors.newSingleThreadExecutor();
 
         showWelcomeMessage();
 
@@ -122,6 +114,10 @@ public class AssistantFragment extends Fragment {
         );
     }
 
+    // -----------------------------------------
+    // WELCOME MESSAGE
+    // -----------------------------------------
+
     private void showWelcomeMessage() {
 
         addAssistantMessage(
@@ -131,6 +127,10 @@ public class AssistantFragment extends Fragment {
                         "Tell me where you're going or what style you're looking for!"
         );
     }
+
+    // -----------------------------------------
+    // SEND MESSAGE
+    // -----------------------------------------
 
     private void sendMessage() {
 
@@ -143,7 +143,9 @@ public class AssistantFragment extends Fragment {
                 .trim();
 
         if (message.isEmpty()) {
+
             messageInput.setError("Please enter a message");
+
             return;
         }
 
@@ -161,9 +163,16 @@ public class AssistantFragment extends Fragment {
         sendToChatbot(message);
     }
 
+    // -----------------------------------------
+    // OFFLINE CHATBOT PROCESSING
+    // -----------------------------------------
+
     private void sendToChatbot(String message) {
 
-        if (!isAdded() || networkExecutor == null) {
+        if (!isAdded()
+                || backgroundExecutor == null
+                || chatContainer == null) {
+
             return;
         }
 
@@ -179,45 +188,46 @@ public class AssistantFragment extends Fragment {
         int loadingMessageIndex =
                 chatContainer.getChildCount() - 1;
 
-        networkExecutor.execute(() -> {
+        backgroundExecutor.execute(() -> {
 
             String response;
 
             try {
 
-                Log.d(TAG, "Sending chat request to: " + API_URL);
+                // Initialize local AI engine when first required
+                if (responseEngine == null) {
 
-                response = getChatbotResponse(message);
+                    responseEngine = new StyleMateResponseEngine(
+                            requireContext().getApplicationContext()
+                    );
+                }
 
-                Log.d(TAG, "Chat API response received successfully.");
+                // Generate response locally on the device
+                response = responseEngine.generateResponse(message);
 
             } catch (Exception e) {
 
-                Log.e(
-                        TAG,
-                        "Chat API request failed",
+                android.util.Log.e(
+                        "StyleMateOfflineAI",
+                        "Offline chatbot processing failed",
                         e
                 );
 
                 response =
-                        "I couldn't connect to the StyleMate AI server.\n\n" +
-                                "Please check the connection and try again.";
+                        "Sorry, StyleMate could not process your message.\n\n" +
+                                "Please try again.";
             }
 
             final String finalResponse = response;
 
-            if (!isAdded()) {
-                return;
-            }
-
-            requireActivity().runOnUiThread(() -> {
+            mainHandler.post(() -> {
 
                 if (!isAdded() || chatContainer == null) {
                     return;
                 }
 
-                if (loadingMessageIndex >= 0 &&
-                        loadingMessageIndex < chatContainer.getChildCount()) {
+                if (loadingMessageIndex >= 0
+                        && loadingMessageIndex < chatContainer.getChildCount()) {
 
                     chatContainer.removeViewAt(
                             loadingMessageIndex
@@ -229,6 +239,7 @@ public class AssistantFragment extends Fragment {
                 isRequestInProgress = false;
 
                 if (sendButton != null) {
+
                     sendButton.setEnabled(true);
                     sendButton.setAlpha(1.0f);
                 }
@@ -236,148 +247,9 @@ public class AssistantFragment extends Fragment {
         });
     }
 
-    private String getChatbotResponse(String message)
-            throws Exception {
-
-        HttpURLConnection connection = null;
-
-        try {
-
-            URL url = new URL(API_URL);
-
-            connection = (HttpURLConnection)
-                    url.openConnection();
-
-            connection.setRequestMethod("POST");
-
-            connection.setConnectTimeout(10000);
-            connection.setReadTimeout(30000);
-
-            connection.setDoOutput(true);
-
-            connection.setRequestProperty(
-                    "Content-Type",
-                    "application/json; charset=UTF-8"
-            );
-
-            connection.setRequestProperty(
-                    "Accept",
-                    "application/json"
-            );
-
-            JSONObject requestBody = new JSONObject();
-
-            requestBody.put(
-                    "message",
-                    message
-            );
-
-            byte[] requestBytes = requestBody
-                    .toString()
-                    .getBytes(StandardCharsets.UTF_8);
-
-            try (OutputStream outputStream =
-                         connection.getOutputStream()) {
-
-                outputStream.write(requestBytes);
-                outputStream.flush();
-            }
-
-            int responseCode =
-                    connection.getResponseCode();
-
-            Log.d(
-                    TAG,
-                    "HTTP response code: " + responseCode
-            );
-
-            InputStream inputStream;
-
-            if (responseCode >= 200 &&
-                    responseCode < 300) {
-
-                inputStream = connection.getInputStream();
-
-            } else {
-
-                inputStream = connection.getErrorStream();
-
-                if (inputStream == null) {
-                    throw new Exception(
-                            "Server returned HTTP " + responseCode
-                    );
-                }
-            }
-
-            StringBuilder responseBuilder =
-                    new StringBuilder();
-
-            try (BufferedReader reader =
-                         new BufferedReader(
-                                 new InputStreamReader(
-                                         inputStream,
-                                         StandardCharsets.UTF_8
-                                 )
-                         )) {
-
-                String line;
-
-                while ((line = reader.readLine()) != null) {
-
-                    responseBuilder.append(line);
-                }
-            }
-
-            JSONObject responseJson =
-                    new JSONObject(
-                            responseBuilder.toString()
-                    );
-
-            if (responseCode < 200 ||
-                    responseCode >= 300) {
-
-                String error = responseJson.optString(
-                        "error",
-                        "The chatbot server returned an error."
-                );
-
-                throw new Exception(error);
-            }
-
-            boolean success =
-                    responseJson.optBoolean(
-                            "success",
-                            false
-                    );
-
-            if (!success) {
-
-                return responseJson.optString(
-                        "error",
-                        "Sorry, I couldn't generate a response."
-                );
-            }
-
-            String chatbotResponse =
-                    responseJson.optString(
-                            "response",
-                            ""
-                    );
-
-            if (chatbotResponse.trim().isEmpty()) {
-
-                return "I received an empty response. Please try again.";
-            }
-
-            return chatbotResponse;
-
-        } finally {
-
-            if (connection != null) {
-                connection.disconnect();
-            }
-        }
-    }
+    // -----------------------------------------
+    // USER MESSAGE
+    // -----------------------------------------
 
     private void addUserMessage(String message) {
 
@@ -391,6 +263,10 @@ public class AssistantFragment extends Fragment {
         scrollToBottom();
     }
 
+    // -----------------------------------------
+    // ASSISTANT MESSAGE
+    // -----------------------------------------
+
     private void addAssistantMessage(String message) {
 
         TextView textView = createMessageTextView(
@@ -403,7 +279,9 @@ public class AssistantFragment extends Fragment {
         scrollToBottom();
     }
 
-    // Premium chat message styling
+    // -----------------------------------------
+    // PREMIUM CHAT MESSAGE STYLING
+    // -----------------------------------------
 
     private TextView createMessageTextView(
             String message,
@@ -473,6 +351,10 @@ public class AssistantFragment extends Fragment {
         return textView;
     }
 
+    // -----------------------------------------
+    // AUTO SCROLL
+    // -----------------------------------------
+
     private void scrollToBottom() {
 
         if (chatScrollView == null) {
@@ -486,12 +368,18 @@ public class AssistantFragment extends Fragment {
         );
     }
 
+    // -----------------------------------------
+    // CLEANUP
+    // -----------------------------------------
+
     @Override
     public void onDestroyView() {
 
-        if (networkExecutor != null) {
-            networkExecutor.shutdownNow();
-            networkExecutor = null;
+        if (backgroundExecutor != null) {
+
+            backgroundExecutor.shutdownNow();
+
+            backgroundExecutor = null;
         }
 
         chatContainer = null;
