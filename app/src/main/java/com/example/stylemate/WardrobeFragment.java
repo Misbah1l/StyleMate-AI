@@ -15,6 +15,7 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
@@ -180,7 +181,7 @@ public class WardrobeFragment extends Fragment {
         updateSummary();
     }
 
-    private void showClothingDetailsDialog() {
+    private LinearLayout createDialogLayout() {
 
         LinearLayout layout = new LinearLayout(requireContext());
         layout.setOrientation(LinearLayout.VERTICAL);
@@ -191,60 +192,66 @@ public class WardrobeFragment extends Fragment {
 
         layout.setPadding(padding, padding, padding, 0);
 
-        EditText nameInput = new EditText(requireContext());
-        nameInput.setHint("Enter clothing name");
-        nameInput.setSingleLine(true);
+        return layout;
+    }
+
+    private EditText createInput(String hint) {
+
+        EditText input = new EditText(requireContext());
+
+        input.setHint(hint);
+        input.setSingleLine(true);
+
+        return input;
+    }
+
+    private void showClothingDetailsDialog() {
+
+        LinearLayout layout = createDialogLayout();
+
+        EditText nameInput = createInput("Clothing name");
+        EditText colorInput = createInput("Color (e.g. Black, White, Beige)");
+        EditText stylesInput = createInput("Styles (e.g. Casual, Elegant)");
+        EditText occasionsInput = createInput(
+                "Occasions (e.g. University, Office, Party)"
+        );
 
         layout.addView(nameInput);
 
-        Spinner categorySpinner = new Spinner(requireContext());
+        Spinner categorySpinner = createCategorySpinner("Tops");
 
-        String[] categories = {
-                "Tops",
-                "Bottoms",
-                "Dresses",
-                "Shoes",
-                "Accessories"
-        };
-
-        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
-                requireContext(),
-                android.R.layout.simple_spinner_item,
-                categories
-        );
-
-        spinnerAdapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
-
-        categorySpinner.setAdapter(spinnerAdapter);
         layout.addView(categorySpinner);
+        layout.addView(colorInput);
+        layout.addView(stylesInput);
+        layout.addView(occasionsInput);
+
+        ScrollView scrollView = new ScrollView(requireContext());
+        scrollView.addView(layout);
 
         new AlertDialog.Builder(requireContext())
                 .setTitle("Add Clothing Item")
-                .setMessage("Enter details for your selected photo.")
-                .setView(layout)
+                .setMessage("Add details to personalize your AI outfit suggestions.")
+                .setView(scrollView)
                 .setNegativeButton("Cancel", (dialog, which) -> {
                     selectedImageUri = null;
                 })
                 .setPositiveButton("Add", (dialog, which) -> {
 
-                    String name = nameInput.getText()
-                            .toString().trim();
-
-                    String category = categorySpinner
-                            .getSelectedItem().toString();
+                    String name = nameInput.getText().toString().trim();
 
                     if (name.isEmpty()) {
-                        name = category + " Item";
+                        name = "Clothing Item";
                     }
 
                     if (selectedImageUri != null) {
 
                         ClothingItem item = new ClothingItem(
                                 name,
-                                category,
-                                selectedImageUri
+                                categorySpinner.getSelectedItem().toString(),
+                                selectedImageUri,
+                                colorInput.getText().toString().trim(),
+                                stylesInput.getText().toString().trim(),
+                                occasionsInput.getText().toString().trim()
                         );
 
                         allItems.add(item);
@@ -260,25 +267,9 @@ public class WardrobeFragment extends Fragment {
                 .show();
     }
 
-    private void editClothingItem(ClothingItem item) {
+    private Spinner createCategorySpinner(String selectedCategory) {
 
-        LinearLayout layout = new LinearLayout(requireContext());
-        layout.setOrientation(LinearLayout.VERTICAL);
-
-        int padding = (int) (
-                20 * getResources().getDisplayMetrics().density
-        );
-
-        layout.setPadding(padding, padding, padding, 0);
-
-        EditText nameInput = new EditText(requireContext());
-        nameInput.setText(item.getName());
-        nameInput.setSingleLine(true);
-        nameInput.setHint("Clothing name");
-
-        layout.addView(nameInput);
-
-        Spinner categorySpinner = new Spinner(requireContext());
+        Spinner spinner = new Spinner(requireContext());
 
         String[] categories = {
                 "Tops",
@@ -298,25 +289,55 @@ public class WardrobeFragment extends Fragment {
                 android.R.layout.simple_spinner_dropdown_item
         );
 
-        categorySpinner.setAdapter(spinnerAdapter);
+        spinner.setAdapter(spinnerAdapter);
 
         for (int i = 0; i < categories.length; i++) {
-            if (categories[i].equalsIgnoreCase(item.getCategory())) {
-                categorySpinner.setSelection(i);
+
+            if (categories[i].equalsIgnoreCase(selectedCategory)) {
+                spinner.setSelection(i);
                 break;
             }
         }
 
+        return spinner;
+    }
+
+    private void editClothingItem(ClothingItem item) {
+
+        LinearLayout layout = createDialogLayout();
+
+        EditText nameInput = createInput("Clothing name");
+        nameInput.setText(item.getName());
+
+        EditText colorInput = createInput("Color");
+        colorInput.setText(item.getColor());
+
+        EditText stylesInput = createInput("Styles (comma-separated)");
+        stylesInput.setText(item.getStyles());
+
+        EditText occasionsInput = createInput("Occasions (comma-separated)");
+        occasionsInput.setText(item.getOccasions());
+
+        Spinner categorySpinner = createCategorySpinner(
+                item.getCategory()
+        );
+
+        layout.addView(nameInput);
         layout.addView(categorySpinner);
+        layout.addView(colorInput);
+        layout.addView(stylesInput);
+        layout.addView(occasionsInput);
+
+        ScrollView scrollView = new ScrollView(requireContext());
+        scrollView.addView(layout);
 
         new AlertDialog.Builder(requireContext())
                 .setTitle("Edit Clothing")
-                .setView(layout)
+                .setView(scrollView)
                 .setNegativeButton("Cancel", null)
                 .setPositiveButton("Save", (dialog, which) -> {
 
-                    String name = nameInput.getText()
-                            .toString().trim();
+                    String name = nameInput.getText().toString().trim();
 
                     if (name.isEmpty()) {
                         name = "Clothing Item";
@@ -326,6 +347,18 @@ public class WardrobeFragment extends Fragment {
 
                     item.setCategory(
                             categorySpinner.getSelectedItem().toString()
+                    );
+
+                    item.setColor(
+                            colorInput.getText().toString().trim()
+                    );
+
+                    item.setStyles(
+                            stylesInput.getText().toString().trim()
+                    );
+
+                    item.setOccasions(
+                            occasionsInput.getText().toString().trim()
                     );
 
                     saveItems();
@@ -361,6 +394,7 @@ public class WardrobeFragment extends Fragment {
     private void saveItems() {
 
         try {
+
             JSONArray jsonArray = new JSONArray();
 
             for (ClothingItem item : allItems) {
@@ -369,7 +403,17 @@ public class WardrobeFragment extends Fragment {
 
                 object.put("name", item.getName());
                 object.put("category", item.getCategory());
-                object.put("imageUri", item.getImageUri().toString());
+
+                object.put(
+                        "imageUri",
+                        item.getImageUri() == null
+                                ? ""
+                                : item.getImageUri().toString()
+                );
+
+                object.put("color", item.getColor());
+                object.put("styles", item.getStyles());
+                object.put("occasions", item.getOccasions());
 
                 jsonArray.put(object);
             }
@@ -402,21 +446,33 @@ public class WardrobeFragment extends Fragment {
         String savedData = preferences.getString(ITEMS_KEY, "[]");
 
         try {
+
             JSONArray jsonArray = new JSONArray(savedData);
 
             for (int i = 0; i < jsonArray.length(); i++) {
 
                 JSONObject object = jsonArray.getJSONObject(i);
 
-                String name = object.getString("name");
-                String category = object.getString("category");
+                String name = object.optString("name", "Clothing Item");
+                String category = object.optString("category", "Tops");
 
                 Uri imageUri = Uri.parse(
-                        object.getString("imageUri")
+                        object.optString("imageUri", "")
                 );
 
+                String color = object.optString("color", "");
+                String styles = object.optString("styles", "");
+                String occasions = object.optString("occasions", "");
+
                 allItems.add(
-                        new ClothingItem(name, category, imageUri)
+                        new ClothingItem(
+                                name,
+                                category,
+                                imageUri,
+                                color,
+                                styles,
+                                occasions
+                        )
                 );
             }
 
@@ -463,18 +519,19 @@ public class WardrobeFragment extends Fragment {
             emptyMessage.setVisibility(View.VISIBLE);
 
             if (allItems.isEmpty()) {
+
                 emptyMessage.setText(
                         "Your wardrobe is waiting for its first piece.\n" +
                                 "Tap Add Clothing to get started."
                 );
+
             } else if (!query.isEmpty()) {
-                emptyMessage.setText(
-                        "No matching clothing found."
-                );
+
+                emptyMessage.setText("No matching clothing found.");
+
             } else {
-                emptyMessage.setText(
-                        "No items found in this category."
-                );
+
+                emptyMessage.setText("No items found in this category.");
             }
 
         } else {
