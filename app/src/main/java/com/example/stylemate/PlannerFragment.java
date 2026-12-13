@@ -149,30 +149,67 @@ public class PlannerFragment extends Fragment {
                 .setOnClickListener(v -> clearSelection());
     }
 
-    // ---------------- OUTFIT NAME STYLING ----------------
+    // Refresh wardrobe whenever Planner becomes active again.
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        refreshWardrobe();
+    }
+
+    @Override
+    public void onHiddenChanged(boolean hidden) {
+        super.onHiddenChanged(hidden);
+
+        if (!hidden) {
+            refreshWardrobe();
+        }
+    }
+
+    private void refreshWardrobe() {
+
+        if (wardrobeAdapter == null
+                || wardrobeRecyclerView == null
+                || wardrobeEmpty == null) {
+            return;
+        }
+
+        loadWardrobe();
+
+        // Remove selected items that no longer exist in My Wardrobe.
+        ArrayList<ClothingItem> validSelections = new ArrayList<>();
+
+        for (ClothingItem selected : selectedItems) {
+
+            for (ClothingItem current : wardrobeItems) {
+
+                if (sameItem(selected, current)) {
+                    validSelections.add(current);
+                    break;
+                }
+            }
+        }
+
+        selectedItems.clear();
+        selectedItems.addAll(validSelections);
+
+        wardrobeAdapter.notifyDataSetChanged();
+        updateSelectedPreview();
+    }
 
     private void styleOutfitNameInput() {
 
-        outfitNameInput.setTextColor(
-                Color.parseColor("#3F3028")
-        );
-
-        outfitNameInput.setHintTextColor(
-                Color.parseColor("#A58B78")
-        );
-
-        outfitNameInput.setTextSize(15);
+        outfitNameInput.setTextColor(Color.parseColor("#3F3028"));
+        outfitNameInput.setHintTextColor(Color.parseColor("#A58B78"));
+        outfitNameInput.setTextSize(17);
 
         outfitNameInput.setTypeface(
                 Typeface.create("serif", Typeface.NORMAL)
         );
 
-        outfitNameInput.setHighlightColor(
-                Color.parseColor("#D8C5B5")
-        );
+        outfitNameInput.setHighlightColor(Color.parseColor("#D8C5B5"));
     }
-
-    // ---------------- OCCASION DROPDOWN ----------------
 
     private void setupOccasionSpinner() {
 
@@ -197,12 +234,8 @@ public class PlannerFragment extends Fragment {
                         Typeface.create("serif", Typeface.BOLD)
                 );
 
-                selectedView.setTextSize(14);
-
-                selectedView.setTextColor(
-                        Color.parseColor("#4B382D")
-                );
-
+                selectedView.setTextSize(16);
+                selectedView.setTextColor(Color.parseColor("#4B382D"));
                 selectedView.setBackgroundColor(Color.TRANSPARENT);
 
                 return selectedView;
@@ -229,13 +262,8 @@ public class PlannerFragment extends Fragment {
                             Typeface.create("serif", Typeface.BOLD)
                     );
 
-                    optionView.setTextColor(
-                            Color.parseColor("#4B382D")
-                    );
-
-                    optionView.setBackgroundColor(
-                            Color.parseColor("#E9DFD2")
-                    );
+                    optionView.setTextColor(Color.parseColor("#4B382D"));
+                    optionView.setBackgroundColor(Color.parseColor("#E9DFD2"));
 
                 } else {
 
@@ -243,10 +271,7 @@ public class PlannerFragment extends Fragment {
                             Typeface.create("serif", Typeface.NORMAL)
                     );
 
-                    optionView.setTextColor(
-                            Color.parseColor("#6B5143")
-                    );
-
+                    optionView.setTextColor(Color.parseColor("#6B5143"));
                     optionView.setBackgroundColor(Color.WHITE);
                 }
 
@@ -270,9 +295,7 @@ public class PlannerFragment extends Fragment {
                 dp(12)
         );
 
-        textView.setTextColor(
-                Color.parseColor("#4B382D")
-        );
+        textView.setTextColor(Color.parseColor("#4B382D"));
 
         textView.setTypeface(
                 Typeface.create("serif", Typeface.NORMAL)
@@ -340,19 +363,27 @@ public class PlannerFragment extends Fragment {
             e.printStackTrace();
         }
 
-        wardrobeAdapter.notifyDataSetChanged();
+        if (wardrobeAdapter != null) {
+            wardrobeAdapter.notifyDataSetChanged();
+        }
 
-        wardrobeEmpty.setVisibility(
-                wardrobeItems.isEmpty()
-                        ? View.VISIBLE
-                        : View.GONE
-        );
+        if (wardrobeEmpty != null) {
 
-        wardrobeRecyclerView.setVisibility(
-                wardrobeItems.isEmpty()
-                        ? View.GONE
-                        : View.VISIBLE
-        );
+            wardrobeEmpty.setVisibility(
+                    wardrobeItems.isEmpty()
+                            ? View.VISIBLE
+                            : View.GONE
+            );
+        }
+
+        if (wardrobeRecyclerView != null) {
+
+            wardrobeRecyclerView.setVisibility(
+                    wardrobeItems.isEmpty()
+                            ? View.GONE
+                            : View.VISIBLE
+            );
+        }
     }
 
     private boolean isSelected(ClothingItem item) {
@@ -562,15 +593,8 @@ public class PlannerFragment extends Fragment {
 
                     JSONObject itemObject = new JSONObject();
 
-                    itemObject.put(
-                            "name",
-                            item.getName()
-                    );
-
-                    itemObject.put(
-                            "category",
-                            item.getCategory()
-                    );
+                    itemObject.put("name", item.getName());
+                    itemObject.put("category", item.getCategory());
 
                     itemObject.put(
                             "imageUri",
@@ -635,12 +659,9 @@ public class PlannerFragment extends Fragment {
                         "Everyday"
                 );
 
-                JSONArray itemsArray = object.optJSONArray(
-                        "items"
-                );
+                JSONArray itemsArray = object.optJSONArray("items");
 
-                ArrayList<ClothingItem> items =
-                        new ArrayList<>();
+                ArrayList<ClothingItem> items = new ArrayList<>();
 
                 if (itemsArray != null) {
 
@@ -712,13 +733,9 @@ public class PlannerFragment extends Fragment {
 
             Outfit outfit = savedOutfits.get(i);
 
-            LinearLayout card = new LinearLayout(
-                    requireContext()
-            );
+            LinearLayout card = new LinearLayout(requireContext());
 
-            card.setOrientation(
-                    LinearLayout.VERTICAL
-            );
+            card.setOrientation(LinearLayout.VERTICAL);
 
             card.setPadding(
                     dp(16),
@@ -745,16 +762,10 @@ public class PlannerFragment extends Fragment {
 
             card.setLayoutParams(cardParams);
 
-            TextView title = new TextView(
-                    requireContext()
-            );
+            TextView title = new TextView(requireContext());
 
             title.setText(outfit.name);
-
-            title.setTextColor(
-                    Color.parseColor("#24211F")
-            );
-
+            title.setTextColor(Color.parseColor("#24211F"));
             title.setTextSize(18);
 
             title.setTypeface(
@@ -764,9 +775,7 @@ public class PlannerFragment extends Fragment {
 
             card.addView(title);
 
-            TextView occasion = new TextView(
-                    requireContext()
-            );
+            TextView occasion = new TextView(requireContext());
 
             occasion.setText(
                     outfit.occasion
@@ -777,10 +786,7 @@ public class PlannerFragment extends Fragment {
                             : " items")
             );
 
-            occasion.setTextColor(
-                    Color.parseColor("#A58B78")
-            );
-
+            occasion.setTextColor(Color.parseColor("#A58B78"));
             occasion.setTextSize(12);
 
             LinearLayout.LayoutParams occasionParams =
@@ -791,14 +797,9 @@ public class PlannerFragment extends Fragment {
 
             occasionParams.topMargin = dp(5);
 
-            card.addView(
-                    occasion,
-                    occasionParams
-            );
+            card.addView(occasion, occasionParams);
 
-            TextView itemNames = new TextView(
-                    requireContext()
-            );
+            TextView itemNames = new TextView(requireContext());
 
             StringBuilder names = new StringBuilder();
 
@@ -812,13 +813,8 @@ public class PlannerFragment extends Fragment {
             }
 
             itemNames.setText(names.toString());
-
-            itemNames.setTextColor(
-                    Color.parseColor("#6B5143")
-            );
-
+            itemNames.setTextColor(Color.parseColor("#6B5143"));
             itemNames.setTextSize(13);
-
             itemNames.setMaxLines(3);
 
             LinearLayout.LayoutParams namesParams =
@@ -829,22 +825,12 @@ public class PlannerFragment extends Fragment {
 
             namesParams.topMargin = dp(10);
 
-            card.addView(
-                    itemNames,
-                    namesParams
-            );
+            card.addView(itemNames, namesParams);
 
-            LinearLayout actions = new LinearLayout(
-                    requireContext()
-            );
+            LinearLayout actions = new LinearLayout(requireContext());
 
-            actions.setOrientation(
-                    LinearLayout.HORIZONTAL
-            );
-
-            actions.setGravity(
-                    Gravity.END
-            );
+            actions.setOrientation(LinearLayout.HORIZONTAL);
+            actions.setGravity(Gravity.END);
 
             LinearLayout.LayoutParams actionsParams =
                     new LinearLayout.LayoutParams(
@@ -876,23 +862,13 @@ public class PlannerFragment extends Fragment {
 
             deleteParams.leftMargin = dp(8);
 
-            actions.addView(
-                    deleteButton,
-                    deleteParams
-            );
+            actions.addView(deleteButton, deleteParams);
 
-            card.addView(
-                    actions,
-                    actionsParams
-            );
+            card.addView(actions, actionsParams);
 
-            editButton.setOnClickListener(v ->
-                    editOutfit(index)
-            );
+            editButton.setOnClickListener(v -> editOutfit(index));
 
-            deleteButton.setOnClickListener(v ->
-                    deleteOutfit(index)
-            );
+            deleteButton.setOnClickListener(v -> deleteOutfit(index));
 
             savedOutfitsContainer.addView(card);
         }
@@ -903,18 +879,14 @@ public class PlannerFragment extends Fragment {
             String backgroundColor,
             String textColor) {
 
-        Button button = new Button(
-                requireContext()
-        );
+        Button button = new Button(requireContext());
 
         button.setText(text);
         button.setAllCaps(false);
         button.setTextSize(13);
         button.setTypeface(null, Typeface.BOLD);
 
-        button.setTextColor(
-                Color.parseColor(textColor)
-        );
+        button.setTextColor(Color.parseColor(textColor));
 
         button.setBackgroundTintList(
                 android.content.res.ColorStateList.valueOf(
@@ -946,9 +918,7 @@ public class PlannerFragment extends Fragment {
 
         for (int i = 0; i < occasions.length; i++) {
 
-            if (occasions[i].equalsIgnoreCase(
-                    outfit.occasion
-            )) {
+            if (occasions[i].equalsIgnoreCase(outfit.occasion)) {
                 occasionIndex = i;
                 break;
             }
@@ -964,9 +934,7 @@ public class PlannerFragment extends Fragment {
 
                 if (sameItem(savedItem, wardrobeItem)) {
 
-                    selectedItems.add(
-                            wardrobeItem
-                    );
+                    selectedItems.add(wardrobeItem);
 
                     break;
                 }
@@ -1027,11 +995,9 @@ public class PlannerFragment extends Fragment {
             float radius,
             int strokeColor) {
 
-        GradientDrawable drawable =
-                new GradientDrawable();
+        GradientDrawable drawable = new GradientDrawable();
 
         drawable.setColor(color);
-
         drawable.setCornerRadius(radius);
 
         drawable.setStroke(
@@ -1072,13 +1038,9 @@ public class PlannerFragment extends Fragment {
                 @NonNull ViewGroup parent,
                 int viewType) {
 
-            LinearLayout card = new LinearLayout(
-                    parent.getContext()
-            );
+            LinearLayout card = new LinearLayout(parent.getContext());
 
-            card.setOrientation(
-                    LinearLayout.VERTICAL
-            );
+            card.setOrientation(LinearLayout.VERTICAL);
 
             card.setPadding(
                     dp(10),
@@ -1110,17 +1072,11 @@ public class PlannerFragment extends Fragment {
 
             card.setLayoutParams(params);
 
-            ImageView image = new ImageView(
-                    parent.getContext()
-            );
+            ImageView image = new ImageView(parent.getContext());
 
-            image.setScaleType(
-                    ImageView.ScaleType.FIT_CENTER
-            );
+            image.setScaleType(ImageView.ScaleType.FIT_CENTER);
 
-            image.setBackgroundColor(
-                    Color.parseColor("#F8F5F0")
-            );
+            image.setBackgroundColor(Color.parseColor("#F8F5F0"));
 
             card.addView(
                     image,
@@ -1130,21 +1086,11 @@ public class PlannerFragment extends Fragment {
                     )
             );
 
-            TextView name = new TextView(
-                    parent.getContext()
-            );
+            TextView name = new TextView(parent.getContext());
 
-            name.setTextColor(
-                    Color.parseColor("#24211F")
-            );
-
+            name.setTextColor(Color.parseColor("#24211F"));
             name.setTextSize(13);
-
-            name.setTypeface(
-                    null,
-                    Typeface.BOLD
-            );
-
+            name.setTypeface(null, Typeface.BOLD);
             name.setMaxLines(2);
 
             LinearLayout.LayoutParams nameParams =
@@ -1155,19 +1101,11 @@ public class PlannerFragment extends Fragment {
 
             nameParams.topMargin = dp(10);
 
-            card.addView(
-                    name,
-                    nameParams
-            );
+            card.addView(name, nameParams);
 
-            TextView category = new TextView(
-                    parent.getContext()
-            );
+            TextView category = new TextView(parent.getContext());
 
-            category.setTextColor(
-                    Color.parseColor("#A58B78")
-            );
-
+            category.setTextColor(Color.parseColor("#A58B78"));
             category.setTextSize(11);
 
             LinearLayout.LayoutParams categoryParams =
@@ -1178,25 +1116,13 @@ public class PlannerFragment extends Fragment {
 
             categoryParams.topMargin = dp(4);
 
-            card.addView(
-                    category,
-                    categoryParams
-            );
+            card.addView(category, categoryParams);
 
-            TextView selection = new TextView(
-                    parent.getContext()
-            );
+            TextView selection = new TextView(parent.getContext());
 
-            selection.setGravity(
-                    Gravity.CENTER
-            );
-
+            selection.setGravity(Gravity.CENTER);
             selection.setTextSize(11);
-
-            selection.setTypeface(
-                    null,
-                    Typeface.BOLD
-            );
+            selection.setTypeface(null, Typeface.BOLD);
 
             selection.setPadding(
                     dp(6),
@@ -1213,10 +1139,7 @@ public class PlannerFragment extends Fragment {
 
             selectionParams.topMargin = dp(9);
 
-            card.addView(
-                    selection,
-                    selectionParams
-            );
+            card.addView(selection, selectionParams);
 
             return new ItemViewHolder(
                     card,
@@ -1232,26 +1155,21 @@ public class PlannerFragment extends Fragment {
                 @NonNull ItemViewHolder holder,
                 int position) {
 
-            ClothingItem item =
-                    wardrobeItems.get(position);
+            ClothingItem item = wardrobeItems.get(position);
 
             boolean selected = isSelected(item);
 
-            holder.name.setText(
-                    item.getName()
-            );
-
-            holder.category.setText(
-                    item.getCategory()
-            );
+            holder.name.setText(item.getName());
+            holder.category.setText(item.getCategory());
 
             if (item.getImageUri() != null) {
 
                 try {
-                    holder.image.setImageURI(
-                            item.getImageUri()
-                    );
+
+                    holder.image.setImageURI(item.getImageUri());
+
                 } catch (Exception e) {
+
                     holder.image.setImageDrawable(null);
                 }
 
@@ -1262,13 +1180,9 @@ public class PlannerFragment extends Fragment {
 
             if (selected) {
 
-                holder.selection.setText(
-                        "✓  SELECTED"
-                );
+                holder.selection.setText("✓  SELECTED");
 
-                holder.selection.setTextColor(
-                        Color.WHITE
-                );
+                holder.selection.setTextColor(Color.WHITE);
 
                 holder.selection.setBackground(
                         roundedBackground(
@@ -1288,13 +1202,9 @@ public class PlannerFragment extends Fragment {
 
             } else {
 
-                holder.selection.setText(
-                        "+  ADD TO OUTFIT"
-                );
+                holder.selection.setText("+  ADD TO OUTFIT");
 
-                holder.selection.setTextColor(
-                        Color.parseColor("#6B5143")
-                );
+                holder.selection.setTextColor(Color.parseColor("#6B5143"));
 
                 holder.selection.setBackground(
                         roundedBackground(
@@ -1313,9 +1223,7 @@ public class PlannerFragment extends Fragment {
                 );
             }
 
-            holder.card.setOnClickListener(v ->
-                    toggleItem(item)
-            );
+            holder.card.setOnClickListener(v -> toggleItem(item));
         }
 
         @Override
